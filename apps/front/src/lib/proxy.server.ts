@@ -1,8 +1,11 @@
 import 'server-only'
+import { promisify } from 'node:util'
+import { gzip } from 'node:zlib'
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { directusFetch, refresh, type DirectusSessionTokens } from './directus.server'
 import { istTokenProblem } from './auth'
+import { sollKomprimieren } from './kompression'
 import { eigeneHerkunft, ursprungErlaubt } from './rahmen'
 import { clearSession, readSession, writeSession } from './session.server'
 
@@ -11,6 +14,8 @@ import { clearSession, readSession, writeSession } from './session.server'
 // Every route handler under src/app/api goes through here, which is what makes the
 // security story short: the caller's own token is used, so Directus permissions
 // decide what happens. There is no privileged fallback to leak.
+
+const gzipAsync = promisify(gzip)
 
 export interface ProxyRequest {
   method: 'GET' | 'POST' | 'PATCH' | 'DELETE'
@@ -122,13 +127,27 @@ export async function proxyToDirectus(path: string, request: ProxyRequest): Prom
   // credential that can only ever fail again.
   if (istTokenProblem(upstream.status, koerper)) return expired()
 
-  const response = new NextResponse(koerper, {
-    status: upstream.status,
-    headers: {
-      'Content-Type': upstream.headers.get('content-type') ?? 'application/json',
-      'Cache-Control': 'no-store'
+  // Transport, keine Regel: Directus komprimiert nicht, und Next komprimiert
+  // die Antwort eines Route-Handlers ebenso wenig (gemessen 29.11.2026). Der
+  // Koerper liegt hier ohnehin als Ganzes vor. Asynchron, damit ein grosser
+  // Koerper den Prozess nicht anhaelt; scheitert es, geht er unkomprimiert.
+  const kopf: Record<string, string> = {
+    'Content-Type': upstream.headers.get('content-type') ?? 'application/json',
+    'Cache-Control': 'no-store',
+    Vary: 'Accept-Encoding'
+  }
+  let inhalt: string | Uint8Array<ArrayBuffer> = koerper
+  const bytes = Buffer.byteLength(koerper)
+  if (sollKomprimieren((await headers()).get('accept-encoding'), bytes)) {
+    try {
+      inhalt = new Uint8Array(await gzipAsync(koerper))
+      kopf['Content-Encoding'] = 'gzip'
+    } catch {
+      inhalt = koerper
     }
-  })
+  }
+
+  const response = new NextResponse(inhalt, { status: upstream.status, headers: kopf })
 
   if (rotated !== null) await writeSession(response, rotated, session.imRahmen)
 
