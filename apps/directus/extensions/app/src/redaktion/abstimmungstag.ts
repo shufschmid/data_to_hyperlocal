@@ -265,7 +265,16 @@ export function weichtAb(
 
 /** The canton's page of the day: the Vorlage's own address without its `/issues/…`. */
 export function tagesQuelleUrl(vorlagenUrl: string): string {
-  return vorlagenUrl.replace(/\/issues\/[^/]+\/?$/, '')
+  return (
+    vorlagenUrl
+      .replace(/\/issues\/[^/]+\/?$/, '')
+      // The portal's `url_web` changed shape between two vote days (measured
+      // 29 November 2026): `…/app/publication/de/2026-11-29/e1`, the Vorlage
+      // straight behind the day, no `/issues/`. Unstripped, every summary of
+      // that Sunday linked the AHV Vorlage as «the day». The app's own router
+      // sends the bare day to its overview.
+      .replace(/(\/\d{4}-\d{2}-\d{2})\/(?!issues\/?$)[^/]+\/?$/, '$1')
+  )
 }
 
 /**

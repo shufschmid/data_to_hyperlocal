@@ -193,6 +193,20 @@ describe('tagesFaktenAus — ein Tag, eine Gemeinde', () => {
   it('nimmt die Tagesseite als Quelle', () => {
     expect(fakten.quelleUrl).toBe(TAG)
     expect(tagesQuelleUrl(`${TAG}/issues/k3a`)).toBe(TAG)
+    // The form the portal printed on 29 November 2026: no `/issues/`.
+    expect(
+      tagesQuelleUrl(
+        'https://abstimmungen.bl.ch/app/publication/de/2026-11-29/e1'
+      )
+    ).toBe('https://abstimmungen.bl.ch/app/publication/de/2026-11-29')
+    expect(
+      tagesQuelleUrl('https://abstimmungen.bl.ch/app/publication/de/2026-11-29')
+    ).toBe('https://abstimmungen.bl.ch/app/publication/de/2026-11-29')
+    expect(
+      tagesQuelleUrl(
+        'https://abstimmungen.bl.ch/app/publication/de/2026-11-29/issues'
+      )
+    ).toBe('https://abstimmungen.bl.ch/app/publication/de/2026-11-29/issues')
     expect(mitTagesQuelle('Text.', fakten)).toMatch(
       /Quelle: Kanton Basel-Landschaft, amtliche Ergebnisse der Abstimmung vom 27\. September 2026, https:\/\/vework-public\.bl\.ch\/app\/publication\/2026-09-27$/
     )
