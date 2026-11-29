@@ -950,7 +950,16 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
    * nichts — der Knopf „funktionierte nicht". Wer die Antwort braucht, wo
    * geklickt wurde, nimmt sie hier entgegen.
    */
-  async function fuehreAus(pfad: string, body?: unknown): Promise<string | null> {
+  // `neuLaden` ist der Umfang der Aktion: die Abfragen des Tischs, den sie
+  // beruehrt. Mit ihm wartet der Knopf nur auf die Meldungs-Delta und diese
+  // Abfragen — ohne ihn laedt wie bisher alles neu. Gemessen am 29.11.2026:
+  // jeder Klick lud zwoelf Abfragen und rund 11 MB, auch die von Tischen, an
+  // denen sich nichts geaendert haben konnte.
+  async function fuehreAus(
+    pfad: string,
+    body?: unknown,
+    neuLaden?: readonly (() => Promise<unknown>)[]
+  ): Promise<string | null> {
     setSendet(true)
     setFehler(null)
 
@@ -963,7 +972,8 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
         await onSitzungEnde?.()
         return problem
       }
-      await allesNeuLaden()
+      if (neuLaden === undefined) await allesNeuLaden()
+      else await Promise.all([ladeMeldungenNach(), ...neuLaden.map((lade) => lade())])
       // Die Wochenzahl gehoert dazu: wer eben publiziert hat, soll es in der
       // Kopfzeile sehen und nicht erst beim naechsten Laden der Seite.
       await ladeBilanz()
@@ -1765,10 +1775,10 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             gemeinden={gemeinden.data?.gemeinden ?? []}
             meldungen={meldungenAlle}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [amtsblatt.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [amtsblatt.refetch])
             }}
             heute={new Date().toISOString().slice(0, 10)}
             laeuft={sendet || liestUnterlagen(amtsblatt.data?.amtsblattmeldungen ?? [])}
@@ -1776,19 +1786,22 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               await fuehreAus('amtsblatt/pruefen')
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`amtsblatt/${id}/meldung`, koerper)
+              await fuehreAus(`amtsblatt/${id}/meldung`, koerper, [amtsblatt.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`amtsblatt/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`amtsblatt/${id}/ablehnen`, { grund, kommentar }, [amtsblatt.refetch])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`amtsblatt/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`amtsblatt/${id}/weiterreichen`, { begruendung }, [
+                amtsblatt.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onUnterlagen={async (id) => {
-              await fuehreAus(`amtsblatt/${id}/unterlagen`)
+              await fuehreAus(`amtsblatt/${id}/unterlagen`, undefined, [amtsblatt.refetch])
             }}
             onVorgeschichte={async (id) => {
-              await fuehreAus(`amtsblatt/${id}/vorgeschichte`)
+              await fuehreAus(`amtsblatt/${id}/vorgeschichte`, undefined, [amtsblatt.refetch])
             }}
           />
         </Stack>
@@ -1809,13 +1822,13 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             gemeinden={gemeinden.data?.gemeinden ?? []}
             meldungen={meldungenAlle}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [gemeindeseiten.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [gemeindeseiten.refetch])
             }}
             onTermin={async (id, eingabe) => {
-              await fuehreAus(`meldungen/${id}/termin`, eingabe)
+              await fuehreAus(`meldungen/${id}/termin`, eingabe, [gemeindeseiten.refetch])
             }}
             heute={new Date().toISOString().slice(0, 10)}
             laeuft={sendet}
@@ -1824,13 +1837,16 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               await ladeGemeindeseitenLauf()
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`gemeindeseiten/${id}/meldung`, koerper)
+              await fuehreAus(`gemeindeseiten/${id}/meldung`, koerper, [gemeindeseiten.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`gemeindeseiten/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`gemeindeseiten/${id}/ablehnen`, { grund, kommentar }, [gemeindeseiten.refetch])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`gemeindeseiten/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`gemeindeseiten/${id}/weiterreichen`, { begruendung }, [
+                gemeindeseiten.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onAllePublizieren={async () => {
               // Ein Griff statt eines Klicks je Artikel. Der Statuswaechter
@@ -1858,13 +1874,13 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             gemeinden={gemeinden.data?.gemeinden ?? []}
             meldungen={meldungenAlle}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [kanton.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [kanton.refetch])
             }}
             onTermin={async (id, eingabe) => {
-              await fuehreAus(`meldungen/${id}/termin`, eingabe)
+              await fuehreAus(`meldungen/${id}/termin`, eingabe, [kanton.refetch])
             }}
             heute={new Date().toISOString().slice(0, 10)}
             laeuft={sendet}
@@ -1873,13 +1889,16 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               await ladeKantonLauf()
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`kanton/${id}/meldung`, koerper)
+              await fuehreAus(`kanton/${id}/meldung`, koerper, [kanton.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`kanton/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`kanton/${id}/ablehnen`, { grund, kommentar }, [kanton.refetch])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`kanton/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`kanton/${id}/weiterreichen`, { begruendung }, [
+                kanton.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onAllePublizieren={async () => {
               await fuehreAus('kanton/publizieren')
@@ -1905,13 +1924,13 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             gemeinden={gemeinden.data?.gemeinden ?? []}
             meldungen={meldungenAlle}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [smd.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [smd.refetch])
             }}
             onTermin={async (id, eingabe) => {
-              await fuehreAus(`meldungen/${id}/termin`, eingabe)
+              await fuehreAus(`meldungen/${id}/termin`, eingabe, [smd.refetch])
             }}
             heute={new Date().toISOString().slice(0, 10)}
             laeuft={sendet}
@@ -1920,16 +1939,19 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               await ladeSmdLauf()
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`smd/${id}/meldung`, koerper)
+              await fuehreAus(`smd/${id}/meldung`, koerper, [smd.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`smd/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`smd/${id}/ablehnen`, { grund, kommentar }, [smd.refetch])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`smd/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`smd/${id}/weiterreichen`, { begruendung }, [
+                smd.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onLink={async (id, url, abo) => {
-              await fuehreAus(`smd/${id}/link`, { url, abo })
+              await fuehreAus(`smd/${id}/link`, { url, abo }, [smd.refetch])
             }}
             onAllePublizieren={async () => {
               await fuehreAus('smd/publizieren')
@@ -1956,32 +1978,36 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             heute={new Date().toISOString().slice(0, 10)}
             laeuft={sendet}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [veranstaltungen.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [veranstaltungen.refetch])
             }}
             onTermin={async (id, eingabe) => {
-              await fuehreAus(`meldungen/${id}/termin`, eingabe)
+              await fuehreAus(`meldungen/${id}/termin`, eingabe, [veranstaltungen.refetch])
             }}
             onLauf={async () => {
               await fuehreAus('gemeindeseiten/pruefen')
               await ladeGemeindeseitenLauf()
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`veranstaltungen/${id}/meldung`, koerper)
+              await fuehreAus(`veranstaltungen/${id}/meldung`, koerper, [veranstaltungen.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`veranstaltungen/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`veranstaltungen/${id}/ablehnen`, { grund, kommentar }, [
+                veranstaltungen.refetch
+              ])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`veranstaltungen/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`veranstaltungen/${id}/weiterreichen`, { begruendung }, [
+                veranstaltungen.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onDauerangebot={async (id, modus) => {
               // „jetzt" legt ohne Modellaufruf einen Vorschlag an; die beiden
               // anderen Stellungen sind Einstellungen, die bleiben.
-              await fuehreAus(`veranstaltungen/${id}/dauerangebot`, { modus })
-              await veranstaltungen.refetch()
+              await fuehreAus(`veranstaltungen/${id}/dauerangebot`, { modus }, [veranstaltungen.refetch])
             }}
             onZuGemeinden={() => setReiter('gemeinden')}
           />
@@ -2117,13 +2143,13 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             schwelle={einstellungBuschtelefon.schwelle}
             laeuft={sendet}
             onChat={async (id, anweisung) => {
-              await fuehreAus(`meldungen/${id}/chat`, { anweisung })
+              await fuehreAus(`meldungen/${id}/chat`, { anweisung }, [buschtelefonFunde.refetch])
             }}
             onAktion={async (id, was, koerper) => {
-              await fuehreAus(`meldungen/${id}/${was}`, koerper)
+              await fuehreAus(`meldungen/${id}/${was}`, koerper, [buschtelefonFunde.refetch])
             }}
             onTermin={async (id, eingabe) => {
-              await fuehreAus(`meldungen/${id}/termin`, eingabe)
+              await fuehreAus(`meldungen/${id}/termin`, eingabe, [buschtelefonFunde.refetch])
             }}
             onLauf={async () => {
               await fuehreAus('buschtelefon/pruefen')
@@ -2134,16 +2160,21 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               ])
             }}
             onUebernehmen={async (id, koerper) => {
-              await fuehreAus(`buschtelefon/${id}/meldung`, koerper)
+              await fuehreAus(`buschtelefon/${id}/meldung`, koerper, [buschtelefonFunde.refetch])
             }}
             onAblehnen={async (id, grund, kommentar) => {
-              await fuehreAus(`buschtelefon/${id}/ablehnen`, { grund, kommentar })
+              await fuehreAus(`buschtelefon/${id}/ablehnen`, { grund, kommentar }, [
+                buschtelefonFunde.refetch
+              ])
             }}
             onWeiterreichen={async (id, begruendung) => {
-              await fuehreAus(`buschtelefon/${id}/weiterreichen`, { begruendung })
+              await fuehreAus(`buschtelefon/${id}/weiterreichen`, { begruendung }, [
+                buschtelefonFunde.refetch,
+                recherchehinweise.refetch
+              ])
             }}
             onGemeinde={async (id, gemeinde) => {
-              await fuehreAus(`buschtelefon/${id}/gemeinde`, { gemeinde })
+              await fuehreAus(`buschtelefon/${id}/gemeinde`, { gemeinde }, [buschtelefonFunde.refetch])
             }}
           />
           {autoKasten('buschtelefon')}
