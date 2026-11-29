@@ -230,6 +230,40 @@ for ever; a new kind that can be set aside without a dataset needs an
 `abgelegt_am` column, its line in `ABLEGBAR` (`Zeitleiste.tsx`) and its
 mutation in `legeEintragAb`.
 
+### After a click the workspace reloads what moved, not everything
+
+Measured on 29 November 2026 on the server: one Anlass-Meldung took 10–20
+seconds, 4 of them the model call. The rest was the reload — every action
+refetched twelve queries and about 11 MB, the largest being all 2'442
+Meldungen with their text (4.7 MB), uncompressed. Three things changed, and a
+new desk or query should keep to them.
+
+- **Meldungen come whole ONCE, then as a delta.** `ALLE_MELDUNGEN_QUERY` runs
+  when the page loads. After that `ladeMeldungenNach` (`RedaktionPanel.tsx`)
+  asks `MELDUNGEN_SEIT_QUERY` for what moved since the newest stamp in the
+  cache (`deltaAb` — the SERVER's `date_updated`/`date_created` minus five
+  minutes, never the browser's clock) and `fuegeMeldungenEin` writes it into
+  the big query's cache. The polling while something is being written uses
+  the same delta. Both queries share `MELDUNG_FELDER_FRAGMENT`; a field added
+  to one only would write half rows into the cache. Never call
+  `alleMeldungen.refetch()` after an action. What the delta cannot see is a
+  DELETED row — the endpoints discard, they do not delete — so a row a run
+  removed disappears with the next page load.
+- **`fuehreAus(pfad, body, neuLaden)` knows the action's scope.** With the
+  third argument the button waits only for the Meldung delta and the listed
+  queries (the desk's own; `recherchehinweise` on a hand-up, for the
+  Chefredaktion's counter); without it everything reloads as before. Amtsblatt,
+  Gemeindeseiten, Kanton, SMD, Veranstaltungen and Buschtelefon pass their
+  scope on per-row actions; runs, bulk buttons and settings do not.
+- **The proxy gzips.** Neither Directus nor Next compressed a route handler's
+  answer (measured: the same bytes with and without `Accept-Encoding`), so
+  `proxyToDirectus` does it for bodies from 1 KB (`lib/kompression.ts`).
+
+Not done, and the next step if the page LOAD is the complaint: the workspace
+still fetches every desk's query on mount (about 17 MB before compression,
+`OFFENE_PERLEN_QUERY` and `RECHERCHEHINWEISE_QUERY` among the largest because
+of the page texts they carry).
+
 ### A new write path needs a line in `lib/aktionen.ts`
 
 `app/api/redaktion/[...pfad]` forwards only what `ERLAUBT` (POST) and
