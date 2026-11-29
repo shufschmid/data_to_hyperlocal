@@ -1,0 +1,387 @@
+{
+  "abstimmtag": "2026-11-29",
+  "timestamp": "2026-11-29T13:40:52",
+  "kantone": [
+    {
+      "geoLevelnummer": 0,
+      "geoLevelname": "CH",
+      "nochKeineInformation": true,
+      "vorlagen": []
+    },
+    {
+      "geoLevelnummer": 1,
+      "geoLevelname": "ZH",
+      "nochKeineInformation": false,
+      "vorlagen": [
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 3,
+          "geoLevelname": "Bonstetten",
+          "geoLevelLevel": 3,
+          "vorlagenId": 720975,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Variantenabstimmung zum Spiel- und Begegnungsplatz Bonstetten (Variante A: Kauf, Variante B: Fortsetzung Baurecht) - Hauptvorlage"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 1,
+          "geschaeftsSubTyp": "Vorlage / Hauptvorlage (A)",
+          "geschaeftsArtId": 1,
+          "geschaeftsArt": "Keine Angabe",
+          "hauptvorlagenId": 720975,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 3,
+              "geoLevelname": "Bonstetten",
+              "geoLevelParentnummer": 101,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 54.03967102080309,
+                "jaStimmenAbsolut": 1117,
+                "neinStimmenAbsolut": 950,
+                "stimmbeteiligungInProzent": 56.549691936780064,
+                "eingelegteStimmzettel": 2111,
+                "gueltigeStimmen": 2111,
+                "timestamp": "2026-11-29T13:28:00",
+                "anzahlStimmberechtigte": 3733
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 54.03967102080309,
+            "jaStimmenAbsolut": 1117,
+            "neinStimmenAbsolut": 950,
+            "stimmbeteiligungInProzent": 56.549691936780064,
+            "eingelegteStimmzettel": 2111,
+            "gueltigeStimmen": 2111,
+            "anzahlStimmberechtigte": 3733
+          },
+          "vorlageAngenommen": true,
+          "vorlageAngenommenGesamtbetrachtung": true
+        },
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 3,
+          "geoLevelname": "Bonstetten",
+          "geoLevelLevel": 3,
+          "vorlagenId": 720976,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Variantenabstimmung zum Spiel- und Begegnungsplatz Bonstetten (Variante A: Kauf, Variante B: Fortsetzung Baurecht) - Variante"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 2,
+          "geschaeftsSubTyp": "Variante / Gegenvorschlag (B)",
+          "geschaeftsArtId": 1,
+          "geschaeftsArt": "Keine Angabe",
+          "hauptvorlagenId": 720975,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 3,
+              "geoLevelname": "Bonstetten",
+              "geoLevelParentnummer": 101,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 23.218734429496763,
+                "jaStimmenAbsolut": 466,
+                "neinStimmenAbsolut": 1541,
+                "stimmbeteiligungInProzent": 56.549691936780064,
+                "eingelegteStimmzettel": 2111,
+                "gueltigeStimmen": 2111,
+                "timestamp": "2026-11-29T13:28:00",
+                "anzahlStimmberechtigte": 3733
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 23.218734429496763,
+            "jaStimmenAbsolut": 466,
+            "neinStimmenAbsolut": 1541,
+            "stimmbeteiligungInProzent": 56.549691936780064,
+            "eingelegteStimmzettel": 2111,
+            "gueltigeStimmen": 2111,
+            "anzahlStimmberechtigte": 3733
+          },
+          "vorlageAngenommen": false,
+          "vorlageAngenommenGesamtbetrachtung": false
+        },
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 3,
+          "geoLevelname": "Bonstetten",
+          "geoLevelLevel": 3,
+          "vorlagenId": 720977,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Variantenabstimmung zum Spiel- und Begegnungsplatz Bonstetten (Variante A: Kauf, Variante B: Fortsetzung Baurecht) - Stichfrage"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 3,
+          "geschaeftsSubTyp": "Stichfrage (A oder B)",
+          "geschaeftsArtId": 1,
+          "geschaeftsArt": "Keine Angabe",
+          "hauptvorlagenId": 720975,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 3,
+              "geoLevelname": "Bonstetten",
+              "geoLevelParentnummer": 101,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 84.3157894736842,
+                "jaStimmenAbsolut": 1602,
+                "neinStimmenAbsolut": 298,
+                "stimmbeteiligungInProzent": 56.549691936780064,
+                "eingelegteStimmzettel": 2111,
+                "gueltigeStimmen": 2111,
+                "timestamp": "2026-11-29T13:28:00",
+                "anzahlStimmberechtigte": 3733
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 84.3157894736842,
+            "jaStimmenAbsolut": 1602,
+            "neinStimmenAbsolut": 298,
+            "stimmbeteiligungInProzent": 56.549691936780064,
+            "eingelegteStimmzettel": 2111,
+            "gueltigeStimmen": 2111,
+            "anzahlStimmberechtigte": 3733
+          },
+          "vorlageAngenommen": true,
+          "vorlageAngenommenGesamtbetrachtung": null
+        },
+        {
+          "nochKeineInformation": true,
+          "geoLevelnummer": 66,
+          "geoLevelname": "Opfikon",
+          "geoLevelLevel": 3,
+          "vorlagenId": 712427,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Ersatzwahl eines Mitglieds der Schulpflege für den Rest der Amtsdauer 2026–2030"
+            }
+          ],
+          "vorlageBeendet": false,
+          "geschaeftsTypId": 2,
+          "geschaeftsTyp": "Majorzwahl",
+          "geschaeftsSubTypId": 1,
+          "geschaeftsSubTyp": "Hauptwahl",
+          "hauptvorlagenId": 712427
+        }
+      ]
+    },
+    {
+      "geoLevelnummer": 12,
+      "geoLevelname": "BS",
+      "nochKeineInformation": true,
+      "vorlagen": []
+    },
+    {
+      "geoLevelnummer": 13,
+      "geoLevelname": "BL",
+      "nochKeineInformation": false,
+      "vorlagen": [
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 2762,
+          "geoLevelname": "Allschwil",
+          "geoLevelLevel": 3,
+          "vorlagenId": 710923,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Volksabstimmung betreffend Umzonung der Parzelle A-788 in eine Zentrumszone"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 1,
+          "geschaeftsSubTyp": "Vorlage / Hauptvorlage (A)",
+          "geschaeftsArtId": 7,
+          "geschaeftsArt": "Fakultatives Referendum",
+          "hauptvorlagenId": 710923,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 2762,
+              "geoLevelname": "Allschwil",
+              "geoLevelParentnummer": 1301,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 36.621212121212125,
+                "jaStimmenAbsolut": 2417,
+                "neinStimmenAbsolut": 4183,
+                "stimmbeteiligungInProzent": 51.84933061039255,
+                "eingelegteStimmzettel": 6855,
+                "gueltigeStimmen": 6600,
+                "timestamp": "2026-11-29T12:55:00",
+                "anzahlStimmberechtigte": 13221
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 36.621212121212125,
+            "jaStimmenAbsolut": 2417,
+            "neinStimmenAbsolut": 4183,
+            "stimmbeteiligungInProzent": 51.84933061039255,
+            "eingelegteStimmzettel": 6855,
+            "gueltigeStimmen": 6600,
+            "anzahlStimmberechtigte": 13221
+          },
+          "vorlageAngenommen": false,
+          "vorlageAngenommenGesamtbetrachtung": false
+        },
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 2765,
+          "geoLevelname": "Binningen",
+          "geoLevelLevel": 3,
+          "vorlagenId": 718394,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Baumschutzreglement der Gemeinde Binningen vom 4. Mai 2026"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 1,
+          "geschaeftsSubTyp": "Vorlage / Hauptvorlage (A)",
+          "geschaeftsArtId": 2,
+          "geschaeftsArt": "Volksinitiative (Verfassungsänderung)",
+          "hauptvorlagenId": 718394,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 2765,
+              "geoLevelname": "Binningen",
+              "geoLevelParentnummer": 1301,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 54.761385922859006,
+                "jaStimmenAbsolut": 2513,
+                "neinStimmenAbsolut": 2076,
+                "stimmbeteiligungInProzent": 48.374314163787844,
+                "eingelegteStimmzettel": 4761,
+                "gueltigeStimmen": 4589,
+                "timestamp": "2026-11-29T11:52:00",
+                "anzahlStimmberechtigte": 9842
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 54.761385922859006,
+            "jaStimmenAbsolut": 2513,
+            "neinStimmenAbsolut": 2076,
+            "stimmbeteiligungInProzent": 48.374314163787844,
+            "eingelegteStimmzettel": 4761,
+            "gueltigeStimmen": 4589,
+            "anzahlStimmberechtigte": 9842
+          },
+          "vorlageAngenommen": true,
+          "vorlageAngenommenGesamtbetrachtung": true
+        },
+        {
+          "nochKeineInformation": false,
+          "geoLevelnummer": 2829,
+          "geoLevelname": "Liestal",
+          "geoLevelLevel": 3,
+          "vorlagenId": 711564,
+          "notfalltext": null,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Landabtausch: Abtausch der Parzellen 1122 und 1720 zwischen der Bürgergemeinde und der Stadt Liestal"
+            }
+          ],
+          "vorlageBeendet": true,
+          "geschaeftsTypId": 1,
+          "geschaeftsTyp": "Abstimmung",
+          "geschaeftsSubTypId": 1,
+          "geschaeftsSubTyp": "Vorlage / Hauptvorlage (A)",
+          "geschaeftsArtId": 1,
+          "geschaeftsArt": "Keine Angabe",
+          "hauptvorlagenId": 711564,
+          "annahmekriteriumTypId": 1,
+          "annahmekriteriumTyp": "Mehrheit der Stimmen",
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": 2829,
+              "geoLevelname": "Liestal",
+              "geoLevelParentnummer": 1303,
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 94.42415388361334,
+                "jaStimmenAbsolut": 3878,
+                "neinStimmenAbsolut": 229,
+                "stimmbeteiligungInProzent": 44.12311505887214,
+                "eingelegteStimmzettel": 4272,
+                "gueltigeStimmen": 4107,
+                "timestamp": "2026-11-29T13:05:00",
+                "anzahlStimmberechtigte": 9682
+              }
+            }
+          ],
+          "zaehlkreise": [],
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 94.42415388361334,
+            "jaStimmenAbsolut": 3878,
+            "neinStimmenAbsolut": 229,
+            "stimmbeteiligungInProzent": 44.12311505887214,
+            "eingelegteStimmzettel": 4272,
+            "gueltigeStimmen": 4107,
+            "anzahlStimmberechtigte": 9682
+          },
+          "vorlageAngenommen": true,
+          "vorlageAngenommenGesamtbetrachtung": true
+        }
+      ]
+    }
+  ]
+}

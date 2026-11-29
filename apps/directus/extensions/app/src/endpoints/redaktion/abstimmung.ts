@@ -47,6 +47,18 @@ export const GemeindeZaehltNoch = createError(
   422
 )
 
+/**
+ * The municipality's OWN Vorlage of the day is still being counted (29
+ * November 2026). The same rule as above, one level down: a summary that
+ * names four federal results and leaves out the village's own decision
+ * because it came in ten minutes later is not a summary of that Sunday.
+ */
+export const KommunaleVorlageOffen = createError(
+  'COMMUNAL_NOT_COUNTED',
+  'Diese Gemeinde zaehlt ihre kommunale Vorlage noch aus. Solange sie offen ist, wird ueber diesen Abstimmungstag nichts geschrieben.',
+  422
+)
+
 export const GemeindeOhneZahlen = createError(
   'NO_FIGURES',
   'Der Datensatz fuehrt diese Gemeinde an diesem Abstimmungstag nicht. Ausserkantonale Gemeinden stehen nicht darin.',

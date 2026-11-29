@@ -12,6 +12,18 @@ import type { OdsFetch } from '../ods'
 // and the German titles are the canton's own titles word for word, which is
 // what the pairing below rests on.
 //
+// **Word for word held for Volksinitiativen only** (measured on the vote
+// Sunday of 29 November 2026, two of four Vorlagen unpaired): for an act of
+// parliament the canton prints the date of the act inside the title and the
+// Bund hangs the law's abbreviation behind it —
+//   Kanton «Bundesbeschluss vom 19. Juni 2026 über die Zusatzfinanzierung …»
+//   Bund   «Bundesbeschluss über die Zusatzfinanzierung …»
+//   Kanton «Änderung vom 19. Dezember 2025 des Bundesgesetzes über das Kriegsmaterial»
+//   Bund   «Änderung des Bundesgesetzes über das Kriegsmaterial (KMG)»
+// So where the exact title finds nothing, the pairing falls back to the
+// title's KERNEL (`titelKern`) — and only when that kernel is unique on both
+// sides. Still never by position.
+//
 // Before a Vorlage is finished the file already carries the INTERIM count —
 // the Ja share so far and the Stände counted so far. The newsroom decided on
 // 27 September 2026 that the summary is written as soon as Baselland is
@@ -114,13 +126,45 @@ export function parseBund(payload: unknown): BundVorlage[] {
   return liste
 }
 
-/** The Bund's Vorlage with the same title, or null — never paired by position. */
+/** «vom 19. Juni 2026», «vom 19.12.2025» — the date of the act, which only one side prints. */
+const ERLASSDATUM = /\bvom\s+\d{1,2}\.\s*(?:\p{L}+|\d{1,2}\.)\s*\d{4}\b/giu
+
+/** «(KMG)», «(Kriegsmaterialgesetz, KMG)» at the very end — the law's short name, which only one side prints. */
+const KUERZEL_AM_SCHLUSS = /\s*\([^()]{1,60}\)\s*$/u
+
+/**
+ * The title without what only one of the two offices prints: the date of the
+ * act and a trailing abbreviation in brackets. Compared like
+ * `titelSchluessel`, so it is still an exact match — on fewer words.
+ */
+export function titelKern(titel: string): string {
+  return titelSchluessel(
+    titel
+      .normalize('NFC')
+      .replace(ERLASSDATUM, ' ')
+      .replace(KUERZEL_AM_SCHLUSS, ' ')
+  )
+}
+
+/**
+ * The Bund's Vorlage with the same title, or null — never paired by position.
+ *
+ * The exact title first. Only where it finds nothing, the kernel — and only
+ * when exactly one Vorlage of the Bund carries it: two acts that differ in
+ * nothing but their date are not told apart by a guess.
+ */
 export function bundFuer(
   titel: string,
   liste: readonly BundVorlage[]
 ): BundVorlage | null {
   const schluessel = titelSchluessel(titel)
-  return liste.find((v) => titelSchluessel(v.titel) === schluessel) ?? null
+  const genau = liste.find((v) => titelSchluessel(v.titel) === schluessel)
+  if (genau !== undefined) return genau
+
+  const kern = titelKern(titel)
+  if (kern === '') return null
+  const treffer = liste.filter((v) => titelKern(v.titel) === kern)
+  return treffer.length === 1 ? (treffer[0] ?? null) : null
 }
 
 /** The day's federal Vorlagen, or null when the Bund publishes no file for that day (no federal vote). */

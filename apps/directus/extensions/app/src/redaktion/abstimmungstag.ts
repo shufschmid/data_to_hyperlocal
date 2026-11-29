@@ -1,8 +1,15 @@
 import { datumDeutsch } from './amtsblatt'
 import { vorgabenZeilen } from './lernen'
-import { bundZwischenstandWarnung, zahlWarnung } from './warnungen'
+import {
+  bundZwischenstandWarnung,
+  KOMMUNAL_FEHLT_IM_TEXT,
+  KOMMUNAL_NICHT_GEDEUTET,
+  KOMMUNAL_NICHT_GELESEN,
+  zahlWarnung
+} from './warnungen'
 import { ergaenzungsZeilen } from './ergaenzung'
 import type { AbstimmungsFakten, Zahlenblock } from './abstimmung'
+import type { KommunaleVorlage } from '../shared/abstimmung/kommunal'
 
 // ONE article per municipality and vote Sunday — the newsroom's decision of
 // 27 September 2026, replacing one per Vorlage.
@@ -24,6 +31,172 @@ import type { AbstimmungsFakten, Zahlenblock } from './abstimmung'
 // 4. **The editor names the most interesting Vorlagen in the revision.** That
 //    is the ordinary chat revision on this article; a standing preference goes
 //    into „Gelerntes" like every other rule.
+// 5. **A municipality's OWN Vorlage belongs in the same summary** (29 November
+//    2026, the day Allschwil and Binningen each voted on a matter of their
+//    own and the canton's publication carried neither). It comes from
+//    VoteInfo's open data (`shared/abstimmung/kommunal.ts`), is handed over as
+//    the MUNICIPALITY's result — never the canton's, and with nothing to
+//    compare it against — and stands up front. The newsroom's words for the
+//    article that day: how the municipality voted on the national Vorlagen
+//    (where it differed from canton or country is the interesting part), the
+//    turnout, the cantonal Vorlagen, and how a communal vote turned out. That
+//    is also the order of the text.
+
+/** One communal Vorlage as an article may name it — the municipality's own figures, rounded like the canton's rows. */
+export interface KommunalFakten {
+  titel: string
+  antwort: 'angenommen' | 'abgelehnt'
+  ja: number
+  nein: number
+  prozentJa: number
+  beteiligung: number | null
+  stimmberechtigte: number | null
+}
+
+/**
+ * What reading the day's communal file came to. Four states, told apart
+ * because only one of them is silence: `aus` (no address on the source row —
+ * the run names it), `keine` (no file: no communal ballot that day), `gelesen`,
+ * and `fehler` (unknown whether there was one — every draft says so).
+ */
+export type KommunalLesung =
+  | { status: 'aus' }
+  | { status: 'keine' }
+  | { status: 'gelesen'; vorlagen: readonly KommunaleVorlage[] }
+  | { status: 'fehler'; grund: string }
+
+/** What the communal level means for ONE municipality's summary. */
+export interface KommunalUrteil {
+  fakten: KommunalFakten[]
+  /** Faces for the draft (`redaktion/warnungen.ts`): what could not be read or was not interpreted. */
+  warnungen: string[]
+  /** A Vorlage of this municipality is still being counted — nothing is written about its day. */
+  zaehltNoch: boolean
+}
+
+export const OHNE_KOMMUNAL: KommunalUrteil = {
+  fakten: [],
+  warnungen: [],
+  zaehltNoch: false
+}
+
+function aufEineStelle(wert: number): number {
+  return Math.round(wert * 10) / 10
+}
+
+/**
+ * The communal Vorlagen of one municipality, decided by code.
+ *
+ * Finished and a plain yes/no → a fact. Still counting → the municipality
+ * waits, like one that is still counting a cantonal Vorlage. A shape this
+ * reader does not interpret (counter-proposal, tie-break, election), or a
+ * finished Vorlage without figures → the summary is written and SAYS that a
+ * communal matter is missing from it. Never a silent gap.
+ */
+export function kommunalFuer(
+  lesung: KommunalLesung,
+  bfs: string
+): KommunalUrteil {
+  if (lesung.status === 'fehler')
+    return {
+      fakten: [],
+      warnungen: [KOMMUNAL_NICHT_GELESEN],
+      zaehltNoch: false
+    }
+  if (lesung.status !== 'gelesen') return OHNE_KOMMUNAL
+
+  const fakten: KommunalFakten[] = []
+  let ungedeutet = false
+  let zaehltNoch = false
+  for (const vorlage of lesung.vorlagen) {
+    if (vorlage.bfs !== bfs) continue
+    if (!vorlage.lesbar) {
+      ungedeutet = true
+      continue
+    }
+    if (!vorlage.beendet) {
+      zaehltNoch = true
+      continue
+    }
+    if (
+      vorlage.angenommen === null ||
+      vorlage.ja === null ||
+      vorlage.nein === null ||
+      vorlage.prozentJa === null
+    ) {
+      ungedeutet = true
+      continue
+    }
+    fakten.push({
+      titel: vorlage.titel,
+      antwort: vorlage.angenommen ? 'angenommen' : 'abgelehnt',
+      ja: vorlage.ja,
+      nein: vorlage.nein,
+      prozentJa: aufEineStelle(vorlage.prozentJa),
+      beteiligung:
+        vorlage.beteiligung === null
+          ? null
+          : aufEineStelle(vorlage.beteiligung),
+      stimmberechtigte: vorlage.stimmberechtigte
+    })
+  }
+  return {
+    fakten,
+    warnungen: ungedeutet ? [KOMMUNAL_NICHT_GEDEUTET] : [],
+    zaehltNoch
+  }
+}
+
+/**
+ * The communal part as it was stored with the article — what a revision is
+ * written from, so the first instruction in the chat does not drop the
+ * village's own decision. Anything that is not the stored shape is left out.
+ */
+export function kommunalAus(datengrundlage: unknown): {
+  fakten: KommunalFakten[]
+  warnungen: string[]
+} {
+  const leer = { fakten: [], warnungen: [] }
+  if (typeof datengrundlage !== 'object' || datengrundlage === null) return leer
+  const roh = datengrundlage as {
+    kommunal?: unknown
+    kommunal_warnungen?: unknown
+  }
+  const fakten: KommunalFakten[] = []
+  for (const eintrag of Array.isArray(roh.kommunal) ? roh.kommunal : []) {
+    if (typeof eintrag !== 'object' || eintrag === null) continue
+    const k = eintrag as Record<string, unknown>
+    const zahl = (wert: unknown): number | null =>
+      typeof wert === 'number' && Number.isFinite(wert) ? wert : null
+    const ja = zahl(k['ja'])
+    const nein = zahl(k['nein'])
+    const prozentJa = zahl(k['prozentJa'])
+    if (
+      typeof k['titel'] !== 'string' ||
+      (k['antwort'] !== 'angenommen' && k['antwort'] !== 'abgelehnt') ||
+      ja === null ||
+      nein === null ||
+      prozentJa === null
+    )
+      continue
+    fakten.push({
+      titel: k['titel'],
+      antwort: k['antwort'],
+      ja,
+      nein,
+      prozentJa,
+      beteiligung: zahl(k['beteiligung']),
+      stimmberechtigte: zahl(k['stimmberechtigte'])
+    })
+  }
+  return {
+    fakten,
+    warnungen: (Array.isArray(roh.kommunal_warnungen)
+      ? roh.kommunal_warnungen
+      : []
+    ).filter((w): w is string => typeof w === 'string')
+  }
+}
 
 export interface TagesTeil {
   artText: string
@@ -60,6 +233,10 @@ export interface TagesFakten {
   quelleUrl: string
   /** What the editor added because the figures do not say it — handed as facts, never attributed to the canton (`redaktion/ergaenzung.ts`). */
   ergaenzung?: string | null
+  /** The municipality's own Vorlagen of the day (`kommunalFuer`) — its result, not the canton's. */
+  kommunal?: readonly KommunalFakten[]
+  /** What of the communal level is missing from the article, as warning faces. */
+  kommunalWarnungen?: readonly string[]
 }
 
 /** The Bund's outcome of a federal Vorlage, as the run stored it. */
@@ -179,11 +356,23 @@ Worum es geht: der Kanton veroeffentlicht je Vorlage und Gemeinde das amtliche
 Ergebnis. Die Meldung sagt, wie DIESE Gemeinde gestimmt hat.
 
 Was die Nachricht ist:
-- Wo die Gemeinde ANDERS entschieden hat als der Kanton oder die ganze Schweiz,
-  steht das vorne — im Titel oder im Lead. Ob sie anders entschieden hat, steht
-  in den Angaben ("anders als der Kanton"); lies es nie selbst aus Zahlen heraus.
-- Sonst die Vorlagen in der Reihenfolge ihres Gewichts fuer die Gemeinde, jede
-  mit dem Ja-Anteil der Gemeinde, dazu einmal die Stimmbeteiligung.
+- Titel und Lead tragen das Auffaelligste. Das ist, wo die Angaben eine nennen,
+  der Ausgang der KOMMUNALEN Vorlage — der eigene Entscheid der Gemeinde — und
+  es ist, wo die Gemeinde ANDERS entschieden hat als der Kanton oder die ganze
+  Schweiz. Gibt es beides, nennt der Lead beides. Ob sie anders entschieden
+  hat, steht in den Angaben ("anders als der Kanton"); lies es nie selbst aus
+  Zahlen heraus.
+- Gibt es weder eine kommunale Vorlage noch eine Abweichung, tragen Titel und
+  Lead das Ergebnis selbst — was die Gemeinde angenommen und was sie abgelehnt
+  hat —, nicht die Feststellung, sie habe wie Kanton oder Schweiz gestimmt.
+- Der Text geht die Ebenen der Reihe nach durch, je ein kurzer Absatz: zuerst
+  die eidgenössischen Vorlagen, dann die kantonalen, dann — wo die Angaben
+  eine nennen — die kommunale. Jede Vorlage mit dem Ja-Anteil der Gemeinde;
+  eine Abweichung vom Kanton oder von der Schweiz sagst du bei der Vorlage, die
+  sie betrifft.
+- Wo die Gemeinde WIE der Kanton oder WIE die Schweiz entschieden hat, sagst du
+  das NICHT — erwaehnt wird nur die Abweichung.
+- Die Stimmbeteiligung nennst du einmal, nach den eidgenössischen Vorlagen.
 
 Regeln, ohne Ausnahme:
 - Wie der Kanton oder die Schweiz abgestimmt haben, gehoert NICHT in die
@@ -191,18 +380,25 @@ Regeln, ohne Ausnahme:
   Vergleich einer Abweichung ("anders als der Kanton hat Binningen ...
   angenommen"), nie mit einer Zahl und nie als eigenen Satz.
 - Schreibe NUR, was in den Angaben steht. Rechne nichts aus.
-- Nenne den Kanton Basel-Landschaft als Quelle des Ergebnisses ("nach dem
-  amtlichen Ergebnis des Kantons").
+- Nenne den Kanton Basel-Landschaft als Quelle der Ergebnisse der
+  eidgenössischen und kantonalen Vorlagen ("nach dem amtlichen Ergebnis des
+  Kantons").
+- Das Ergebnis einer kommunalen Vorlage ist das der GEMEINDE: schreibe es der
+  Gemeinde zu ("nach dem Ergebnis der Gemeinde"), nie dem Kanton. Zu ihr gibt
+  es keinen Vergleich mit Kanton oder Schweiz.
 - Die Stichfrage erwaehnst du nur, wo die Angaben sagen, dass sie etwas
   entscheidet.
-- Nenne das Datum absolut und mit Jahr ("am 27. September 2026"). Schreibe
-  NIEMALS "heute", "gestern", "am Sonntag" oder "morgen".
+- Nenne den Abstimmungstag einmal, absolut und mit Jahr ("am 27. September
+  2026"). Schreibe NIEMALS "heute", "gestern", "am Sonntag" oder "morgen".
+- Schreibe Umlaute aus (ä, ö, ü) — auch wo diese Anweisung "ae", "oe" oder
+  "ue" schreibt: "eidgenössisch", "Erhöhung", nie "eidgenoessisch".
 - Keine Adresse, kein Link — die Quellenzeile setzt die Redaktion darunter.
 - Keine Parteien, keine Parolen, keine Deutung des Abstimmungskampfs.
 - Sachlich, ohne Ausrufezeichen. Schweizer Rechtschreibung: "ss" statt "ß".
 
-Umfang: Titel (maximal 70 Zeichen), Lead (ein Satz), Text (zwei bis drei kurze
-Absaetze, durch Leerzeilen getrennt).
+Umfang: Titel (maximal 70 Zeichen), Lead (ein Satz), Text (je Ebene ein kurzer
+Absatz — also zwei bis drei und mit einer kommunalen Vorlage einer mehr —,
+durch Leerzeilen getrennt).
 
 Antworte ausschliesslich mit JSON:
 {"titel": "...", "lead": "...", "text": "..."}`
@@ -245,6 +441,20 @@ function faktenZeilen(f: TagesFakten): string[] {
     if (v.stichfrageGrund !== null)
       zeilen.push(
         `  Zur Stichfrage: ${v.stichfrageGrund} Die Stichfrage gehoert NICHT in den Text.`
+      )
+  }
+  // The municipality's own Vorlagen, after Bund and canton — the order the
+  // text takes — and labelled as whose result they are: a model that reads
+  // five blocks of cantonal figures attributes the sixth to the canton too.
+  for (const k of f.kommunal ?? []) {
+    zeilen.push(
+      '',
+      `Kommunale Vorlage (Ergebnis der Gemeinde ${f.gemeinde}, nicht des Kantons — kein Vergleich mit Kanton oder Schweiz): ${k.titel}`,
+      `  ${f.gemeinde}: ${k.antwort}, ${alsDeutsch(k.prozentJa)} Prozent Ja, ${k.ja} Ja, ${k.nein} Nein`
+    )
+    if (k.beteiligung !== null)
+      zeilen.push(
+        `  Stimmbeteiligung bei dieser Vorlage: ${alsDeutsch(k.beteiligung)} Prozent`
       )
   }
   if (f.beteiligung !== null)
@@ -294,8 +504,18 @@ export function buildTagesRevision(
   ].join('\n')
 }
 
+/**
+ * ONE line, as before — `ohneQuelle` takes off exactly one — and the address
+ * stays at its end. Where the article carries a communal Vorlage, the
+ * municipality is named first, in words and without a link: VoteInfo's file
+ * is a machine door, not a page a reader can open.
+ */
 export function tagesQuelleZeile(f: TagesFakten): string {
-  return `Quelle: Kanton Basel-Landschaft, amtliche Ergebnisse der Abstimmung vom ${f.datumText}, ${f.quelleUrl}`
+  const kommunal =
+    (f.kommunal ?? []).length > 0
+      ? `Gemeinde ${f.gemeinde} (kommunale Vorlage, veröffentlicht über VoteInfo); `
+      : ''
+  return `Quelle: ${kommunal}Kanton Basel-Landschaft, amtliche Ergebnisse der Abstimmung vom ${f.datumText}, ${f.quelleUrl}`
 }
 
 export function mitTagesQuelle(text: string, f: TagesFakten): string {
@@ -338,12 +558,55 @@ export function zahlWarnungenTag(text: string, f: TagesFakten): string[] {
     sammle(f.vergleich.datumText)
     sammle(f.vergleich.beteiligung)
   }
+  // The municipality's own Vorlagen are its figures like the rows above.
+  for (const k of f.kommunal ?? []) {
+    sammle(k.titel)
+    sammle(k.ja)
+    sammle(k.nein)
+    sammle(k.prozentJa)
+    sammle(k.beteiligung)
+    sammle(k.stimmberechtigte)
+  }
   // The editor's own additions are handed material too.
   sammle(f.ergaenzung ?? null)
-  const gefunden = [...text.matchAll(/\d+/g)].map((t) => t[0])
+  const gefunden = [...ohneTausendertrennung(text).matchAll(/\d+/g)].map(
+    (t) => t[0]
+  )
   return [...new Set(gefunden.filter((z) => !erlaubt.has(z)))].map((z) =>
     zahlWarnung(z)
   )
+}
+
+/**
+ * «4'183» is one number, not a 4 and a 183. A vote count is the one figure
+ * here that German writes with a separator, and read as two numbers it was
+ * flagged for a digit nobody invented.
+ */
+export function ohneTausendertrennung(text: string): string {
+  return text.replace(/(\d)['’  ](?=\d{3}(?!\d))/g, '$1')
+}
+
+/**
+ * The communal Vorlage was handed over — is it in the text? Looked for by its
+ * own figures (yes votes, no votes, yes share): a title is paraphrased, a
+ * count is not. A prompt is a request, this is the rule.
+ */
+export function kommunalWarnungenTag(text: string, f: TagesFakten): string[] {
+  const kommunal = f.kommunal ?? []
+  if (kommunal.length === 0) return []
+  const glatt = ohneTausendertrennung(text.normalize('NFC'))
+  const fehlt = kommunal.some(
+    (k) =>
+      ![String(k.ja), String(k.nein), alsDeutsch(k.prozentJa)].some((marke) =>
+        glatt.includes(marke)
+      )
+  )
+  return fehlt ? [KOMMUNAL_FEHLT_IM_TEXT] : []
+}
+
+/** What of the communal level is missing from the article — carried on the facts, so a revision says it again. */
+export function kommunalLueckenTag(f: TagesFakten): string[] {
+  return [...(f.kommunalWarnungen ?? [])]
 }
 
 /**
@@ -386,7 +649,11 @@ export function datengrundlageTag(f: TagesFakten): Record<string, unknown> {
     vote_ids: f.vorlagen.map((v) => v.voteId),
     vorlagen: f.vorlagen,
     beteiligung: f.beteiligung,
-    vergleich: f.vergleich
+    vergleich: f.vergleich,
+    // Frozen with the article: a revision is written from these, never from
+    // a fresh read (`kommunalAus`).
+    kommunal: [...(f.kommunal ?? [])],
+    kommunal_warnungen: [...(f.kommunalWarnungen ?? [])]
   }
 }
 

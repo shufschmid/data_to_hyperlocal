@@ -99,6 +99,21 @@ export function bundZwischenstandWarnung(z: {
   return `Zwischenresultat des Bundes${zeit}: «${titel}» — ${teile.join(' ')}. Prüfen ob das Bundesresultat klar genug ist bevor der Vergleich mit der Schweiz stehen bleibt.`
 }
 
+// The communal Vorlagen of a vote day (29 November 2026). Three faces, none
+// with a comma — the column is CSV — and none with a title, because a title
+// can carry one. The Pruefsiegel sorts them under `weitere`.
+
+/** The day's communal file could not be read: whether this municipality voted on a matter of its own is unknown. */
+export const KOMMUNAL_NICHT_GELESEN =
+  'Kommunale Vorlagen konnten nicht gelesen werden — die Meldung nennt keine.'
+
+/** The municipality has a communal Vorlage this reader names but does not interpret (counter-proposal, tie-break, election). */
+export const KOMMUNAL_NICHT_GEDEUTET =
+  'Eine kommunale Vorlage mit Gegenvorschlag oder eine Wahl wurde nicht automatisch gelesen — sie fehlt in der Meldung.'
+
+/** The communal result was handed over and the text names none of its figures. */
+export const KOMMUNAL_FEHLT_IM_TEXT = 'Die kommunale Vorlage fehlt im Text.'
+
 /** Whether a warning came out of one of the number checks. */
 export function istZahlwarnung(warnung: string): boolean {
   return (

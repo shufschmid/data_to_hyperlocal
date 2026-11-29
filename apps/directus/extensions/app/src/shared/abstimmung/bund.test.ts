@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { bundFuer, bundUrl, liesBund, parseBund, tendenz } from './bund'
+import {
+  bundFuer,
+  bundUrl,
+  liesBund,
+  parseBund,
+  tendenz,
+  titelKern
+} from './bund'
 
 const fixture = JSON.parse(
   readFileSync(
@@ -67,6 +74,85 @@ describe('parseBund — das Ergebnis des Bundes', () => {
       )
     ).toBe(liste[0])
     expect(bundFuer('Eine kantonale Vorlage', liste)).toBeNull()
+  })
+})
+
+describe('bundFuer — die vier Titel vom 29. November 2026', () => {
+  // The Bund's titles as its file printed them that Sunday, and the canton's
+  // as its live publication did. Two of four differ.
+  const bund = (titel: string) => ({
+    titel,
+    angenommen: null,
+    beendet: false,
+    jaProzent: null,
+    staendeJa: null,
+    staendeNein: null,
+    stand: null
+  })
+  const liste = [
+    bund(
+      'Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer'
+    ),
+    bund('Volksinitiative «Für eine Einschränkung von Feuerwerk»'),
+    bund(
+      'Volksinitiative «Ja zu fairen Bundessteuern auch für Ehepaare – Diskriminierung der Ehe endlich abschaffen!»'
+    ),
+    bund('Änderung des Bundesgesetzes über das Kriegsmaterial (KMG)')
+  ]
+
+  it('paart alle vier — auch wo der Kanton das Erlassdatum und der Bund das Kuerzel schreibt', () => {
+    expect(
+      bundFuer(
+        'Bundesbeschluss vom 19. Juni 2026 über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer',
+        liste
+      )
+    ).toBe(liste[0])
+    expect(
+      bundFuer('Volksinitiative «Für eine Einschränkung von Feuerwerk»', liste)
+    ).toBe(liste[1])
+    expect(
+      bundFuer(
+        'Volksinitiative «Ja zu fairen Bundessteuern auch für Ehepaare – Diskriminierung der Ehe endlich abschaffen!»',
+        liste
+      )
+    ).toBe(liste[2])
+    expect(
+      bundFuer(
+        'Änderung vom 19. Dezember 2025 des Bundesgesetzes über das Kriegsmaterial',
+        liste
+      )
+    ).toBe(liste[3])
+  })
+
+  it('liest das Kuerzel auch in der langen Form des Kantons weg', () => {
+    expect(
+      titelKern(
+        'Änderung vom 19. Dezember 2025 des Bundesgesetzes über das Kriegsmaterial (Kriegsmaterialgesetz, KMG)'
+      )
+    ).toBe(
+      titelKern('Änderung des Bundesgesetzes über das Kriegsmaterial (KMG)')
+    )
+  })
+
+  it('raet nicht, wo zwei Vorlagen denselben Kern tragen', () => {
+    const doppelt = [
+      bund('Änderung vom 1. März 2026 des Asylgesetzes (AsylG)'),
+      bund('Änderung vom 20. Juni 2026 des Asylgesetzes (AsylG)')
+    ]
+    expect(bundFuer('Änderung des Asylgesetzes', doppelt)).toBeNull()
+    // The exact title still wins where it exists.
+    expect(
+      bundFuer('Änderung vom 20. Juni 2026 des Asylgesetzes (AsylG)', doppelt)
+    ).toBe(doppelt[1])
+  })
+
+  it('paart eine kantonale Vorlage weiterhin mit nichts', () => {
+    expect(
+      bundFuer(
+        'Formulierte Gesetzesinitiative «für ein bezahlbares U-Abo für Kinder und Jugendliche im Kanton Basel-Landschaft» vom 1. September 2025',
+        liste
+      )
+    ).toBeNull()
   })
 })
 

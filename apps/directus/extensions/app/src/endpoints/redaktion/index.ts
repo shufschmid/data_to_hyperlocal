@@ -20,6 +20,7 @@ import {
 } from './abstimmung'
 import type { AbstimmungsFakten } from '../../redaktion/abstimmung'
 import {
+  ladeKommunal,
   ladeTag,
   legeTagesmeldungAn,
   schreibeTagesmeldung,
@@ -27,7 +28,11 @@ import {
   tagesMeldungsfelder,
   vorhandeneTagesmeldung
 } from '../../redaktion/abstimmungsmeldungen'
-import { buildTagesRevision } from '../../redaktion/abstimmungstag'
+import {
+  buildTagesRevision,
+  kommunalAus,
+  kommunalFuer
+} from '../../redaktion/abstimmungstag'
 import {
   buildSuedanflugPrompt,
   buildSuedanflugRevision,
@@ -5689,10 +5694,17 @@ export default defineEndpoint(
         const gemeinde = (await gemeinden.readOne(gemeindeId, {
           fields: ['id', 'name', 'bfs_nummer']
         })) as Pick<Gemeinde, 'id' | 'name' | 'bfs_nummer'>
+        // What the article was written with rides back in from its own
+        // `datengrundlage`: the municipality's communal Vorlage (29 November
+        // 2026) and the editor's additions. Both are read HERE, not handed in
+        // by the caller — «Anweisung an alle» hands in neither, and without
+        // them the first instruction would strike the village's own decision
+        // out of its summary.
         const tag = tagesFaktenAus(
           await ladeTag(abstimmungen, zeile.datum),
           gemeinde,
-          ergaenzung
+          ergaenzung ?? ergaenzungAus(gespeichert.datengrundlage),
+          kommunalAus(gespeichert.datengrundlage)
         )
         const entwurf = await schreibeTagesmeldung(
           tag,
@@ -5783,6 +5795,19 @@ export default defineEndpoint(
           const gemeinde = (await gemeinden.readOne(gemeindeId, {
             fields: ['id', 'name', 'bfs_nummer']
           })) as Pick<Gemeinde, 'id' | 'name' | 'bfs_nummer'>
+          // The municipality's own Vorlage of the day, read as the run reads
+          // it — a click must not write a quieter summary than the run. The
+          // source rows are configuration, not the caller's data, so this
+          // one read is deliberately system-level.
+          const bfs = String(gemeinde.bfs_nummer)
+          const kommunal = kommunalFuer(
+            await ladeKommunal(
+              new ItemsService('quellen', { schema }),
+              zeile.datum,
+              [bfs]
+            ),
+            bfs
+          )
           const angelegt = await legeTagesmeldungAn(
             {
               abstimmungen,
@@ -5792,7 +5817,8 @@ export default defineEndpoint(
             },
             tag,
             gemeinde,
-            beitrag
+            beitrag,
+            kommunal
           )
 
           return res.json({ data: angelegt })

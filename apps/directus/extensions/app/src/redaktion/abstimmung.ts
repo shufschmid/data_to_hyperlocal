@@ -43,7 +43,9 @@ const ART_NAME: Readonly<Record<Abstimmungsart, string>> = {
 }
 
 const EBENE_NAME: Readonly<Record<Abstimmungsebene, string>> = {
-  bund: 'eidgenoessische Vorlage',
+  // With its umlaut: the model copies the word out of the facts, and
+  // «eidgenoessisch» stood in a draft that way (29 November 2026).
+  bund: 'eidgenössische Vorlage',
   kanton: 'kantonale Vorlage'
 }
 

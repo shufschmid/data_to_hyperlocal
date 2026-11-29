@@ -1,6 +1,9 @@
 import { completeJson, ClaudeFormatError } from '../shared/claude'
+import { defaultFetch, type OdsFetch } from '../shared/ods'
+import { kommunalBasisAus, liesKommunal } from '../shared/abstimmung/kommunal'
 import {
   faktenFuer,
+  KommunaleVorlageOffen,
   type Abstimmungszeile
 } from '../endpoints/redaktion/abstimmung'
 import {
@@ -14,12 +17,18 @@ import {
   buildTagesRevision,
   bundWarnungenTag,
   datengrundlageTag,
+  kommunalFuer,
+  kommunalLueckenTag,
+  kommunalWarnungenTag,
   mitTagesQuelle,
+  OHNE_KOMMUNAL,
   stichfragenWarnungenTag,
   tagesFakten,
   TAGES_SYSTEM_PROMPT,
   zahlWarnungenTag,
   type BundErgebnis,
+  type KommunalLesung,
+  type KommunalUrteil,
   type TagesFakten
 } from './abstimmungstag'
 import {
@@ -99,7 +108,9 @@ export function tagesFaktenAus(
   zeilen: readonly Tageszeile[],
   gemeinde: Pick<Gemeinde, 'name' | 'bfs_nummer'>,
   /** The editor's additions (`redaktion/ergaenzung.ts`), or null. */
-  ergaenzung: string | null = null
+  ergaenzung: string | null = null,
+  /** The municipality's own Vorlagen of the day and what is missing of them (`kommunalFuer`, or `kommunalAus` on a revision). */
+  kommunal: Pick<KommunalUrteil, 'fakten' | 'warnungen'> = OHNE_KOMMUNAL
 ): TagesFakten {
   return {
     ...tagesFakten(
@@ -108,8 +119,59 @@ export function tagesFaktenAus(
         bund: zeile.bund ?? null
       }))
     ),
-    ergaenzung
+    ergaenzung,
+    kommunal: kommunal.fakten,
+    kommunalWarnungen: kommunal.warnungen
   }
+}
+
+/**
+ * Reads the day's communal file for the given municipalities and says which
+ * of the four states it came to. Never throws: a file that cannot be read
+ * must not cost the day its summaries — it costs them the communal part, and
+ * every draft says so.
+ */
+export async function leseKommunal(
+  basis: string | null,
+  datum: string,
+  bfsNummern: readonly string[],
+  doFetch: OdsFetch = defaultFetch
+): Promise<KommunalLesung> {
+  if (basis === null) return { status: 'aus' }
+  try {
+    const vorlagen = await liesKommunal(basis, datum, bfsNummern, doFetch)
+    return vorlagen === null
+      ? { status: 'keine' }
+      : { status: 'gelesen', vorlagen }
+  } catch (fehler) {
+    return {
+      status: 'fehler',
+      grund: fehler instanceof Error ? fehler.message : 'Unbekannter Fehler'
+    }
+  }
+}
+
+/**
+ * The same, for a caller that has no source row in hand (the button): the
+ * address is the first one an active portal names
+ * (`quellen.konfiguration.abstimmungen_kommunal`).
+ */
+export async function ladeKommunal(
+  quellen: Pick<ItemsServiceLike, 'readByQuery'>,
+  datum: string,
+  bfsNummern: readonly string[],
+  doFetch: OdsFetch = defaultFetch
+): Promise<KommunalLesung> {
+  const zeilen = (await quellen.readByQuery({
+    filter: { aktiv: { _eq: true }, typ: { _eq: 'ods' } },
+    fields: ['konfiguration'],
+    limit: 50
+  })) as Array<{ konfiguration: unknown }>
+  const basis =
+    zeilen
+      .map((zeile) => kommunalBasisAus(zeile.konfiguration))
+      .find((wert): wert is string => wert !== null) ?? null
+  return leseKommunal(basis, datum, bfsNummern, doFetch)
 }
 
 export interface Tagesentwurf {
@@ -117,22 +179,34 @@ export interface Tagesentwurf {
   warnungen: string[]
 }
 
+/**
+ * The budget of one summary. The cap carries the model's thinking as well as
+ * the answer, and 1800 was sized for the four Vorlagen of 27 September 2026:
+ * on 29 November — six Vorlagen, the text ordered by level — one call in
+ * seven stopped at it (measured in a dry run against that day's real rows),
+ * which costs a municipality its draft for a run. The newsroom lowers it per
+ * purpose in «Kosten» where the card shows room.
+ */
+const TAGESMELDUNG_MAX_TOKENS = 4000
+
 async function schreibe(prompt: string): Promise<unknown> {
   try {
     return await completeJson<unknown>({
       zweck: 'abstimmungen:tagesmeldung',
       system: TAGES_SYSTEM_PROMPT,
       prompt,
-      maxTokens: 1800
+      maxTokens: TAGESMELDUNG_MAX_TOKENS
     })
   } catch (fehler) {
     // One second attempt at unparseable JSON, the Gemeindeseiten lesson: the
-    // run writes these unattended.
+    // run writes these unattended. A purpose of its own, so «Kosten» shows
+    // how often it fires.
     if (!(fehler instanceof ClaudeFormatError)) throw fehler
     return completeJson<unknown>({
+      zweck: 'abstimmungen:tagesmeldung:json-wiederholung',
       system: TAGES_SYSTEM_PROMPT,
       prompt,
-      maxTokens: 1800
+      maxTokens: TAGESMELDUNG_MAX_TOKENS
     })
   }
 }
@@ -169,6 +243,8 @@ export async function schreibeTagesmeldung(
       ...linkWarnungen(alles),
       ...stichfragenWarnungenTag(alles, fakten),
       ...bundWarnungenTag(fakten),
+      ...kommunalWarnungenTag(alles, fakten),
+      ...kommunalLueckenTag(fakten),
       ...(attribution === null ? [] : [attribution]),
       ...ergaenzungsHinweis(fakten)
     ]
@@ -218,29 +294,38 @@ export async function legeTagesmeldungAn(
   kontext: TagesKontext,
   zeilen: readonly Tageszeile[],
   gemeinde: Pick<Gemeinde, 'id' | 'name' | 'bfs_nummer'>,
-  beitrag: RedaktionsBeitrag = OHNE_BEITRAG
+  beitrag: RedaktionsBeitrag = OHNE_BEITRAG,
+  /** The municipality's own Vorlagen of the day (`kommunalFuer`). */
+  kommunal: KommunalUrteil = OHNE_KOMMUNAL
 ): Promise<{ meldung: string; warnungen: string[] }> {
   const erste = zeilen[0]
   if (erste === undefined) throw new Error('Ein Abstimmungstag ohne Vorlage.')
-  const fakten = tagesFaktenAus(zeilen, gemeinde, beitrag.ergaenzung)
+  // The rule of the whole feed, one level down: while the municipality counts
+  // a Vorlage of its own, its day has no result.
+  if (kommunal.zaehltNoch) throw new KommunaleVorlageOffen()
+  const fakten = tagesFaktenAus(zeilen, gemeinde, beitrag.ergaenzung, kommunal)
 
   if (beitrag.eigene !== null) {
     const felder = eigeneFelder(beitrag.eigene, (text) =>
       mitTagesQuelle(text, fakten)
     )
+    // A text by hand is not measured against the communal figures, but what
+    // the reader could not hand over is still said on it.
+    const warnungen = [
+      ...((felder['zeit_warnungen'] as string[] | null) ?? []),
+      ...kommunalLueckenTag(fakten)
+    ]
     const meldung = (await kontext.meldungen.createOne({
       abstimmung: erste.id,
       gemeinde: gemeinde.id,
       ...felder,
+      zeit_warnungen: warnungen.length > 0 ? warnungen : null,
       datengrundlage: {
         ...datengrundlageTag(fakten),
         ...herkunftFelder(beitrag)
       }
     })) as string
-    return {
-      meldung,
-      warnungen: (felder['zeit_warnungen'] as string[] | null) ?? []
-    }
+    return { meldung, warnungen }
   }
 
   const entwurf = await schreibeTagesmeldung(
@@ -282,7 +367,9 @@ export async function schreibeTagesmeldungen(
   kontext: TagesKontext,
   datum: string,
   gemeinden: ReadonlyArray<Pick<Gemeinde, 'id' | 'name' | 'bfs_nummer'>>,
-  hoechstens = TAGESMELDUNGEN_JE_LAUF
+  hoechstens = TAGESMELDUNGEN_JE_LAUF,
+  /** What reading the day's communal file came to (`leseKommunal`). */
+  kommunal: KommunalLesung = { status: 'aus' }
 ): Promise<TagesmeldungenErgebnis> {
   const ergebnis: TagesmeldungenErgebnis = {
     geschrieben: [],
@@ -312,7 +399,13 @@ export async function schreibeTagesmeldungen(
       continue
     }
     try {
-      const { meldung } = await legeTagesmeldungAn(kontext, zeilen, gemeinde)
+      const { meldung } = await legeTagesmeldungAn(
+        kontext,
+        zeilen,
+        gemeinde,
+        OHNE_BEITRAG,
+        kommunalFuer(kommunal, String(gemeinde.bfs_nummer))
+      )
       ergebnis.ids.push(meldung)
       ergebnis.geschrieben.push(gemeinde.name)
     } catch (fehler) {

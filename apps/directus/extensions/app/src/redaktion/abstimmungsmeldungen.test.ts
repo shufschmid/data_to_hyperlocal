@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Abstimmungszeile } from '../endpoints/redaktion/abstimmung'
 import {
+  ladeKommunal,
+  legeTagesmeldungAn,
+  leseKommunal,
   schreibeTagesmeldungen,
   tagesFaktenAus,
   vorhandeneTagesmeldung
@@ -9,13 +12,26 @@ import {
   buildTagesPrompt,
   bundWarnungenTag,
   datengrundlageTag,
+  kommunalAus,
+  kommunalFuer,
+  kommunalLueckenTag,
+  kommunalWarnungenTag,
   mitTagesQuelle,
   stichfragenWarnungenTag,
   tagesQuelleUrl,
+  TAGES_SYSTEM_PROMPT,
   weichtAb,
   zahlWarnungenTag,
-  type BundErgebnis
+  type BundErgebnis,
+  type KommunalLesung
 } from './abstimmungstag'
+import { ohneQuelle } from './abstimmung'
+import {
+  KOMMUNAL_FEHLT_IM_TEXT,
+  KOMMUNAL_NICHT_GEDEUTET,
+  KOMMUNAL_NICHT_GELESEN
+} from './warnungen'
+import type { KommunaleVorlage } from '../shared/abstimmung/kommunal'
 
 const { completeJson, FormatFehler } = vi.hoisted(() => {
   class FormatFehler extends Error {
@@ -381,5 +397,395 @@ describe('schreibeTagesmeldungen — der Sonntagslauf', () => {
     )
     expect(ergebnis.geschrieben).toHaveLength(1)
     expect(ergebnis.wartend).toBe(1)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// The municipality's own Vorlage (29 November 2026)
+// ---------------------------------------------------------------------------
+
+/** Binningen's Baumschutzreglement as VoteInfo's file carried it that Sunday. */
+function baumschutz(ueber: Partial<KommunaleVorlage> = {}): KommunaleVorlage {
+  return {
+    bfs: '2765',
+    gemeinde: 'Binningen',
+    vorlagenId: '718394',
+    titel: 'Baumschutzreglement der Gemeinde Binningen vom 4. Mai 2026',
+    form: 'Abstimmung / Vorlage / Hauptvorlage (A)',
+    lesbar: true,
+    beendet: true,
+    angenommen: true,
+    ja: 2513,
+    nein: 2076,
+    prozentJa: 54.761385922859006,
+    beteiligung: 48.374314163787844,
+    stimmberechtigte: 9842,
+    stand: '2026-11-29T11:52:00',
+    ...ueber
+  }
+}
+
+const gelesen = (...vorlagen: KommunaleVorlage[]): KommunalLesung => ({
+  status: 'gelesen',
+  vorlagen
+})
+
+describe('kommunalFuer — was die kommunale Ebene fuer EINE Gemeinde heisst', () => {
+  it('macht aus einer beendeten Vorlage eine Tatsache, auf eine Stelle gerundet', () => {
+    expect(kommunalFuer(gelesen(baumschutz()), '2765')).toEqual({
+      fakten: [
+        {
+          titel: 'Baumschutzreglement der Gemeinde Binningen vom 4. Mai 2026',
+          antwort: 'angenommen',
+          ja: 2513,
+          nein: 2076,
+          prozentJa: 54.8,
+          beteiligung: 48.4,
+          stimmberechtigte: 9842
+        }
+      ],
+      warnungen: [],
+      zaehltNoch: false
+    })
+  })
+
+  it('gibt einer anderen Gemeinde nichts davon', () => {
+    expect(kommunalFuer(gelesen(baumschutz()), '2761')).toEqual({
+      fakten: [],
+      warnungen: [],
+      zaehltNoch: false
+    })
+  })
+
+  it('laesst die Gemeinde warten, solange ihre Vorlage zaehlt', () => {
+    const urteil = kommunalFuer(gelesen(baumschutz({ beendet: false })), '2765')
+    expect(urteil.zaehltNoch).toBe(true)
+    expect(urteil.fakten).toEqual([])
+  })
+
+  it('nennt, was es nicht deutet — Gegenvorschlag, Wahl, fehlende Zahlen', () => {
+    for (const vorlage of [
+      baumschutz({ lesbar: false }),
+      baumschutz({ lesbar: false, beendet: false }),
+      baumschutz({ ja: null }),
+      baumschutz({ angenommen: null })
+    ]) {
+      expect(kommunalFuer(gelesen(vorlage), '2765')).toEqual({
+        fakten: [],
+        warnungen: [KOMMUNAL_NICHT_GEDEUTET],
+        zaehltNoch: false
+      })
+    }
+  })
+
+  it('sagt auf jedem Entwurf, wenn die Datei nicht lesbar war — und schweigt, wo es keine gibt', () => {
+    expect(
+      kommunalFuer({ status: 'fehler', grund: '500' }, '2765').warnungen
+    ).toEqual([KOMMUNAL_NICHT_GELESEN])
+    expect(kommunalFuer({ status: 'keine' }, '2765').warnungen).toEqual([])
+    expect(kommunalFuer({ status: 'aus' }, '2765').warnungen).toEqual([])
+  })
+
+  it('schreibt die drei Gesichter ohne Komma — die Spalte ist CSV', () => {
+    for (const gesicht of [
+      KOMMUNAL_NICHT_GELESEN,
+      KOMMUNAL_NICHT_GEDEUTET,
+      KOMMUNAL_FEHLT_IM_TEXT
+    ])
+      expect(gesicht).not.toContain(',')
+  })
+})
+
+describe('die kommunale Vorlage in der Tageszusammenfassung', () => {
+  const urteil = kommunalFuer(gelesen(baumschutz()), '2765')
+  const fakten = tagesFaktenAus(
+    [eidgenoessisch(), kantonal()],
+    binningen,
+    null,
+    urteil
+  )
+  const prompt = buildTagesPrompt(fakten)
+
+  it('reicht sie als Ergebnis der Gemeinde, nach Bund und Kanton', () => {
+    expect(prompt).toContain(
+      'Kommunale Vorlage (Ergebnis der Gemeinde Binningen, nicht des Kantons — kein Vergleich mit Kanton oder Schweiz): Baumschutzreglement der Gemeinde Binningen vom 4. Mai 2026'
+    )
+    expect(prompt).toContain(
+      'Binningen: angenommen, 54,8 Prozent Ja, 2513 Ja, 2076 Nein'
+    )
+    expect(prompt).toContain(
+      'Stimmbeteiligung bei dieser Vorlage: 48,4 Prozent'
+    )
+    expect(prompt.indexOf('Kommunale Vorlage')).toBeGreaterThan(
+      prompt.indexOf('Vorlage: Initiative «Fairer Kompromiss')
+    )
+  })
+
+  it('sagt dem Modell die Reihenfolge der Ebenen und wem das Ergebnis gehoert', () => {
+    expect(TAGES_SYSTEM_PROMPT).toMatch(
+      /zuerst\s+die eidgenössischen Vorlagen, dann die kantonalen, dann/
+    )
+    expect(TAGES_SYSTEM_PROMPT).toMatch(/KOMMUNALEN Vorlage/)
+    expect(TAGES_SYSTEM_PROMPT).toMatch(/nie dem Kanton/)
+    // The word the model copies stands with its umlaut — in the prompt and in
+    // the facts («eidgenoessisch» reached a draft on 29 November 2026).
+    expect(TAGES_SYSTEM_PROMPT).not.toMatch(/eidgenoessisch(?!")/)
+    expect(prompt).toContain('(eidgenössische Vorlage)')
+    expect(prompt).not.toContain('eidgenoessisch')
+  })
+
+  it('laesst ihre Ziffern zu — auch mit Tausendertrennung', () => {
+    expect(
+      zahlWarnungenTag(
+        "Binningen nahm das Reglement vom 4. Mai 2026 mit 2’513 zu 2'076 Stimmen an, 54,8 Prozent Ja bei 48,4 Prozent Beteiligung und 9842 Stimmberechtigten.",
+        fakten
+      )
+    ).toEqual([])
+    // Still a rule: a count nobody handed over is reported whole.
+    expect(zahlWarnungenTag("Es waren 3'000 Stimmen.", fakten)).toEqual([
+      'Zahl "3000" steht nicht in den Angaben.'
+    ])
+  })
+
+  it('meldet, wenn der Text sie auslaesst', () => {
+    expect(
+      kommunalWarnungenTag(
+        'Binningen lehnte die Neutralitätsinitiative ab.',
+        fakten
+      )
+    ).toEqual([KOMMUNAL_FEHLT_IM_TEXT])
+    expect(
+      kommunalWarnungenTag("Das Reglement erhielt 2'513 Ja-Stimmen.", fakten)
+    ).toEqual([])
+    expect(
+      kommunalWarnungenTag('Das Reglement kam auf 54,8 Prozent Ja.', fakten)
+    ).toEqual([])
+    // Without a communal Vorlage there is nothing to miss.
+    expect(
+      kommunalWarnungenTag(
+        'Nichts.',
+        tagesFaktenAus([eidgenoessisch()], binningen)
+      )
+    ).toEqual([])
+  })
+
+  it('nennt die Gemeinde in der EINEN Quellenzeile vor dem Kanton, die Adresse bleibt am Schluss', () => {
+    const text = mitTagesQuelle('Erster Absatz.\n\nZweiter Absatz.', fakten)
+    expect(text).toMatch(
+      /\n\nQuelle: Gemeinde Binningen \(kommunale Vorlage, veröffentlicht über VoteInfo\); Kanton Basel-Landschaft, amtliche Ergebnisse der Abstimmung vom 27\. September 2026, https:\/\/vework-public\.bl\.ch\/app\/publication\/2026-09-27$/
+    )
+    // One line, so the revision still takes exactly the source line off.
+    expect(ohneQuelle(text)).toBe('Erster Absatz.\n\nZweiter Absatz.')
+  })
+
+  it('friert sie mit dem Artikel ein und liest sie fuer die Ueberarbeitung wieder heraus', () => {
+    const gespeichert = datengrundlageTag({
+      ...fakten,
+      kommunalWarnungen: [KOMMUNAL_NICHT_GEDEUTET]
+    })
+    const wieder = kommunalAus(JSON.parse(JSON.stringify(gespeichert)))
+    expect(wieder.fakten).toEqual(urteil.fakten)
+    expect(wieder.warnungen).toEqual([KOMMUNAL_NICHT_GEDEUTET])
+    const erneut = tagesFaktenAus([eidgenoessisch()], binningen, null, wieder)
+    expect(buildTagesPrompt(erneut)).toContain('2513 Ja')
+    expect(kommunalLueckenTag(erneut)).toEqual([KOMMUNAL_NICHT_GEDEUTET])
+  })
+
+  it('liest aus einer Datengrundlage von vor dem 29.11.2026 nichts — und nichts Kaputtes', () => {
+    expect(kommunalAus({ quelle: 'abstimmungstag' })).toEqual({
+      fakten: [],
+      warnungen: []
+    })
+    expect(kommunalAus(null).fakten).toEqual([])
+    expect(
+      kommunalAus({ kommunal: [{ titel: 'x', antwort: 'vielleicht' }, 7] })
+        .fakten
+    ).toEqual([])
+  })
+})
+
+describe('leseKommunal und ladeKommunal — die vier Zustaende', () => {
+  const datei = {
+    kantone: [
+      {
+        vorlagen: [
+          {
+            geoLevelnummer: 2765,
+            geoLevelname: 'Binningen',
+            geoLevelLevel: 3,
+            vorlagenId: 718394,
+            hauptvorlagenId: 718394,
+            vorlagenTitel: [{ langKey: 'de', text: 'Baumschutzreglement' }],
+            vorlageBeendet: true,
+            geschaeftsTypId: 1,
+            geschaeftsSubTypId: 1,
+            vorlageAngenommen: true,
+            resultat: {
+              gebietAusgezaehlt: true,
+              jaStimmenAbsolut: 2513,
+              neinStimmenAbsolut: 2076,
+              jaStimmenInProzent: 54.76
+            }
+          }
+        ]
+      }
+    ]
+  }
+  const da = async () =>
+    new Response(JSON.stringify(datei), {
+      status: 200,
+      headers: { 'content-type': 'application/json' }
+    })
+
+  it('ist ohne Adresse aus, ohne Datei leer, und nennt einen Lesefehler statt zu werfen', async () => {
+    expect(await leseKommunal(null, '2026-11-29', ['2765'], da)).toEqual({
+      status: 'aus'
+    })
+    expect(
+      await leseKommunal(
+        'https://x',
+        '2026-11-29',
+        ['2765'],
+        async () => new Response('', { status: 403 })
+      )
+    ).toEqual({ status: 'keine' })
+    expect(
+      await leseKommunal(
+        'https://x',
+        '2026-11-29',
+        ['2765'],
+        async () => new Response('', { status: 502 })
+      )
+    ).toEqual({ status: 'fehler', grund: 'voteinfo-app.ch antwortete 502' })
+    expect(
+      await leseKommunal('https://x', '2026-11-29', ['2765'], async () => {
+        throw new Error('Netz weg')
+      })
+    ).toEqual({ status: 'fehler', grund: 'Netz weg' })
+  })
+
+  it('nimmt die Adresse aus der Zeile der Quelle', async () => {
+    const abrufe: string[] = []
+    const lesung = await ladeKommunal(
+      {
+        readByQuery: async () => [
+          { konfiguration: { amt: 'Statistisches Amt' } },
+          {
+            konfiguration: {
+              abstimmungen_kommunal: 'https://ogd-static.voteinfo-app.ch/v4/ogd'
+            }
+          }
+        ]
+      },
+      '2026-11-29',
+      ['2765'],
+      async (url) => {
+        abrufe.push(String(url))
+        return da()
+      }
+    )
+    expect(abrufe).toEqual([
+      'https://ogd-static.voteinfo-app.ch/v4/ogd/kommunale_resultate_2026_11_29.json'
+    ])
+    expect(lesung.status).toBe('gelesen')
+    expect(
+      await ladeKommunal(
+        { readByQuery: async () => [{ konfiguration: {} }] },
+        '2026-11-29',
+        ['2765'],
+        da
+      )
+    ).toEqual({ status: 'aus' })
+  })
+})
+
+describe('der Schreiber mit kommunaler Vorlage', () => {
+  it('schreibt sie in die Meldung der Gemeinde, in die Quellenzeile und in die Datengrundlage', async () => {
+    completeJson.mockResolvedValueOnce({
+      titel: 'Binningen sagt Ja zum Baumschutzreglement',
+      lead: 'Nach dem Ergebnis der Gemeinde hat Binningen am 27. September 2026 das Baumschutzreglement angenommen.',
+      text: 'Nach dem amtlichen Ergebnis des Kantons lehnte Binningen die Neutralitätsinitiative mit 37,8 Prozent Ja ab. Die Stimmbeteiligung lag bei 47,3 Prozent.\n\nDas Baumschutzreglement nahm die Gemeinde mit 2513 zu 2076 Stimmen an.'
+    })
+    const { kontext, erstellt } = dienste([eidgenoessisch()])
+    const ergebnis = await schreibeTagesmeldungen(
+      kontext,
+      '2026-09-27',
+      [binningen],
+      undefined,
+      gelesen(baumschutz())
+    )
+    expect(ergebnis.geschrieben).toEqual(['Binningen'])
+    expect(String(erstellt[0]?.['text'])).toMatch(
+      /Quelle: Gemeinde Binningen \(kommunale Vorlage/
+    )
+    expect(erstellt[0]?.['zeit_warnungen']).toBeNull()
+    expect(
+      (erstellt[0]?.['datengrundlage'] as { kommunal: unknown[] }).kommunal
+    ).toHaveLength(1)
+  })
+
+  it('warnt, wenn der Entwurf die kommunale Vorlage auslaesst', async () => {
+    const { kontext, erstellt } = dienste([kantonal()])
+    await schreibeTagesmeldungen(
+      kontext,
+      '2026-09-27',
+      [binningen],
+      undefined,
+      gelesen(baumschutz())
+    )
+    expect(erstellt[0]?.['zeit_warnungen']).toContain(KOMMUNAL_FEHLT_IM_TEXT)
+  })
+
+  it('schreibt nichts ueber eine Gemeinde, deren kommunale Vorlage noch zaehlt — und nennt sie', async () => {
+    const { kontext, erstellt } = dienste([kantonal()])
+    const ergebnis = await schreibeTagesmeldungen(
+      kontext,
+      '2026-09-27',
+      [binningen],
+      undefined,
+      gelesen(baumschutz({ beendet: false }))
+    )
+    expect(erstellt).toHaveLength(0)
+    expect(ergebnis.offen).toEqual(['Binningen'])
+    await expect(
+      legeTagesmeldungAn(
+        kontext,
+        [kantonal()],
+        binningen,
+        undefined,
+        kommunalFuer(gelesen(baumschutz({ beendet: false })), '2765')
+      )
+    ).rejects.toMatchObject({ status: 422 })
+  })
+
+  it('schreibt trotz unlesbarer Datei — mit dem Hinweis auf dem Entwurf', async () => {
+    const { kontext, erstellt } = dienste([kantonal()])
+    await schreibeTagesmeldungen(
+      kontext,
+      '2026-09-27',
+      [binningen],
+      undefined,
+      { status: 'fehler', grund: '502' }
+    )
+    expect(erstellt).toHaveLength(1)
+    expect(erstellt[0]?.['zeit_warnungen']).toEqual([KOMMUNAL_NICHT_GELESEN])
+    expect(String(erstellt[0]?.['text'])).toMatch(
+      /Quelle: Kanton Basel-Landschaft/
+    )
+  })
+
+  it('bleibt ohne kommunale Vorlage genau die Meldung von vorher', async () => {
+    const { kontext, erstellt } = dienste([kantonal()])
+    await schreibeTagesmeldungen(
+      kontext,
+      '2026-09-27',
+      [binningen],
+      undefined,
+      gelesen()
+    )
+    expect(erstellt[0]?.['zeit_warnungen']).toBeNull()
+    expect(String(erstellt[0]?.['text'])).toMatch(
+      /\n\nQuelle: Kanton Basel-Landschaft, amtliche Ergebnisse/
+    )
   })
 })

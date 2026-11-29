@@ -2,6 +2,7 @@ import { defineOperationApi } from '@directus/extensions-sdk'
 import { defaultFetch } from '../../shared/ods'
 import {
   bundFuer,
+  kommunalBasisAus,
   liesBund,
   liesAbstimmungen,
   liesGemeindezahlen,
@@ -13,7 +14,10 @@ import {
   type Leseergebnis
 } from '../../shared/abstimmung'
 import { ladeRegeln } from '../../redaktion/gedaechtnis'
-import { schreibeTagesmeldungen } from '../../redaktion/abstimmungsmeldungen'
+import {
+  leseKommunal,
+  schreibeTagesmeldungen
+} from '../../redaktion/abstimmungsmeldungen'
 import { autoHinweis, publiziereAutomatisch } from '../../redaktion/autopublish'
 import { heuteIso } from '../../redaktion/feiertage'
 import {
@@ -39,10 +43,16 @@ import type { Abstimmung, Gemeinde, Quelle } from '../../types/schema'
 // requests follow only once per vote day, for the previous ballot's turnout,
 // and never again — an earlier day's figures cannot move.
 //
-// **No model is called here, and no article is written.** The run collects and
-// says how far the counting has got. Whether a Meldung comes of it is a
-// person's click, as at every other desk — and a vote result is the worst
-// imaginable place for an article nobody looked at.
+// **The drafts are the run's, the publication is a person's.** Once every
+// covered municipality is counted the run writes one summary per municipality
+// (27 September 2026) and nothing leaves the house by it — a vote result is
+// the worst imaginable place for an article nobody looked at.
+//
+// **A municipality's own Vorlage comes from a third file** (29 November 2026):
+// neither the portal nor the canton's live publication carries a communal
+// vote, VoteInfo's open data does (`shared/abstimmung/kommunal.ts`). It is
+// asked once per run, only when the day is ready for the drafts, and what it
+// came to is said in the hints — including that it could not be read.
 
 interface Optionen {
   /** How many Vorlagen one run may write. A vote day carries a handful. */
@@ -176,7 +186,8 @@ export default defineOperationApi<Optionen>({
           quelle,
           datensatz,
           liveAus(quelle.konfiguration),
-          bundAus(quelle.konfiguration)
+          bundAus(quelle.konfiguration),
+          kommunalBasisAus(quelle.konfiguration)
         )
       } catch (error) {
         // One unreachable portal must not stop the others.
@@ -191,7 +202,8 @@ export default defineOperationApi<Optionen>({
       quelle: Pick<Quelle, 'id' | 'name' | 'basis_url'>,
       datensatz: string,
       live: string | null,
-      bundBasis: string | null
+      bundBasis: string | null,
+      kommunalBasis: string | null
     ): Promise<void> {
       // The one request of an ordinary Sunday. No rows for today means no
       // ballot today, and the run is over.
@@ -326,6 +338,27 @@ export default defineOperationApi<Optionen>({
         ergebnis.hinweise.push(
           `${quelle.name}: ${bundOffen} eidgenoessische Vorlage(n) noch nicht final — die Meldungen vergleichen mit dem Zwischenresultat des Bundes und tragen einen Hinweis.`
         )
+      // The municipalities' own Vorlagen of the day — one request, and only
+      // now that there is something to write. Every state is said: a silent
+      // «nothing communal» would look exactly like a file nobody could read.
+      const kommunal = await leseKommunal(
+        kommunalBasis,
+        datum,
+        unsere.map((g) => g.bfs)
+      )
+      if (kommunal.status === 'aus')
+        ergebnis.hinweise.push(
+          `${quelle.name}: keine Adresse fuer kommunale Vorlagen eingetragen (konfiguration.abstimmungen_kommunal) — sie werden nicht gelesen.`
+        )
+      else if (kommunal.status === 'fehler')
+        ergebnis.hinweise.push(
+          `${quelle.name}: die kommunalen Vorlagen konnten nicht gelesen werden (${kommunal.grund}) — die Meldungen nennen keine und tragen einen Hinweis.`
+        )
+      else if (kommunal.status === 'gelesen' && kommunal.vorlagen.length > 0)
+        ergebnis.hinweise.push(
+          `${quelle.name}: kommunale Vorlagen in ${[...new Set(kommunal.vorlagen.map((v) => v.gemeinde))].join(', ')}${kommunal.vorlagen.some((v) => v.lesbar && !v.beendet) ? ' — mindestens eine zaehlt noch und die Meldung dieser Gemeinde wartet' : ''}.`
+        )
+
       const regeln = (
         await ladeRegeln(
           new ItemsService('redaktionswissen', { schema }),
@@ -341,7 +374,9 @@ export default defineOperationApi<Optionen>({
           regeln
         },
         datum,
-        gemeinden
+        gemeinden,
+        undefined,
+        kommunal
       )
       ergebnis.meldungen += geschrieben.geschrieben.length
       if (geschrieben.geschrieben.length > 0)
