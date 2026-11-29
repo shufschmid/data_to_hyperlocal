@@ -268,6 +268,8 @@ export interface AlleMeldungFelder {
   /** Only set on waste-collection reminders: the newsletter day they belong to. */
   erscheint_am: string | null
   date_created: string | null
+  /** Von Directus bei jedem Schreiben gesetzt; die Delta-Abfrage haengt daran (`deltaAb`). */
+  date_updated?: string | null
   gemeinde: { id: string; name: string; bezirk: string } | null
   lauf: { id: string } | null
   spiel: {
@@ -313,81 +315,111 @@ export interface AlleMeldungenErgebnis {
   meldungen: AlleMeldungFelder[]
 }
 
+// Ein Fragment, zwei Abfragen: der Vollbestand beim Laden der Seite und die
+// Delta danach. Beide muessen dieselben Felder tragen, sonst schreibt die
+// Delta halbe Zeilen in den Cache.
+export const MELDUNG_FELDER_FRAGMENT = gql`
+  fragment MeldungFelder on meldungen {
+    id
+    titel
+    lead
+    text
+    status
+    verarbeitung
+    zeit_warnungen
+    fehler
+    publiziert_am
+    publiziert_durch
+    revision_hinweis
+    termin
+    termin_vorschlag
+    wichtig
+    wichtig_vorschlag
+    erscheint_am
+    date_created
+    date_updated
+    gemeinde {
+      id
+      name
+      bezirk
+    }
+    lauf {
+      id
+    }
+    spiel {
+      id
+      heim
+      gast
+      datum
+      sportart
+      wettbewerb
+    }
+    kandidat {
+      id
+    }
+    amtsblattmeldung {
+      id
+    }
+    gemeindemitteilung {
+      id
+    }
+    kantonsmitteilung {
+      id
+    }
+    sendungskandidat {
+      id
+    }
+    suedanflugquote {
+      id
+    }
+    abstimmung {
+      id
+    }
+    veranstaltung {
+      id
+    }
+    radarstandort {
+      id
+    }
+    geschwindigkeitskontrolle {
+      id
+    }
+    smd_beitrag {
+      id
+    }
+    buschtelefon_fund {
+      id
+    }
+    perle
+  }
+`
+
 export const ALLE_MELDUNGEN_QUERY = gql`
   query AlleMeldungen {
     meldungen(sort: ["-date_created"], limit: -1) {
-      id
-      titel
-      lead
-      text
-      status
-      verarbeitung
-      zeit_warnungen
-      fehler
-      publiziert_am
-      publiziert_durch
-      revision_hinweis
-      termin
-      termin_vorschlag
-      wichtig
-      wichtig_vorschlag
-      erscheint_am
-      date_created
-      gemeinde {
-        id
-        name
-        bezirk
-      }
-      lauf {
-        id
-      }
-      spiel {
-        id
-        heim
-        gast
-        datum
-        sportart
-        wettbewerb
-      }
-      kandidat {
-        id
-      }
-      amtsblattmeldung {
-        id
-      }
-      gemeindemitteilung {
-        id
-      }
-      kantonsmitteilung {
-        id
-      }
-      sendungskandidat {
-        id
-      }
-      suedanflugquote {
-        id
-      }
-      abstimmung {
-        id
-      }
-      veranstaltung {
-        id
-      }
-      radarstandort {
-        id
-      }
-      geschwindigkeitskontrolle {
-        id
-      }
-      smd_beitrag {
-        id
-      }
-      buschtelefon_fund {
-        id
-      }
-      perle
+      ...MeldungFelder
     }
   }
+  ${MELDUNG_FELDER_FRAGMENT}
+`
+
+// Was sich seit einem Zeitpunkt bewegt hat. Gemessen am 29.11.2026: der
+// Vollbestand war 2'442 Meldungen und 4,7 MB, und der Arbeitsplatz holte ihn
+// nach JEDEM Klick neu — ein einzelner Anlass-Bericht kostete so 10 bis 20
+// Sekunden, davon 4 der Modellaufruf. `date_updated` setzt Directus bei jedem
+// Schreiben ueber den ItemsService selbst (special date-updated), und der
+// Zeitpunkt kommt aus dem Bestand (`deltaAb`), nie von der Uhr des Browsers.
+export const MELDUNGEN_SEIT_QUERY = gql`
+  query MeldungenSeit($seit: String!) {
+    meldungen(
+      filter: { _or: [{ date_updated: { _gte: $seit } }, { date_created: { _gte: $seit } }] }
+      sort: ["-date_created"]
+      limit: -1
+    ) {
+      ...MeldungFelder
+    }
+  }
+  ${MELDUNG_FELDER_FRAGMENT}
 `
 
 export interface ChatNachricht {

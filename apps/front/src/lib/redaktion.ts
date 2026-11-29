@@ -53,6 +53,59 @@ export function anzahlBeschaeftigt(meldungen: readonly { verarbeitung: string }[
   return meldungen.filter((m) => m.verarbeitung === 'geplant' || m.verarbeitung === 'laeuft').length
 }
 
+/** Spielraum der Delta-Abfrage: was in den letzten Minuten vor dem juengsten Stempel geschrieben wurde, kommt nochmals mit. */
+const DELTA_SPIELRAUM_MS = 5 * 60_000
+
+interface Gestempelt {
+  id: string
+  date_created: string | null
+  date_updated?: string | null
+}
+
+/**
+ * Ab wann die Delta-Abfrage fragen muss: der juengste Stempel im Bestand,
+ * minus Spielraum. Vom SERVER gestempelt — die Uhr des Browsers spielt nicht
+ * mit, eine falsch gehende kann also nichts ueberspringen. Der Spielraum deckt
+ * eine Zeile, die frueher gestempelt, aber spaeter festgeschrieben wurde.
+ *
+ * Null heisst: kein Bestand, kein lesbarer Stempel — dann den Vollbestand holen.
+ */
+export function deltaAb(bestand: readonly Gestempelt[]): string | null {
+  let juengster = Number.NEGATIVE_INFINITY
+  for (const m of bestand) {
+    for (const stempel of [m.date_updated, m.date_created]) {
+      const zeit = typeof stempel === 'string' ? Date.parse(stempel) : Number.NaN
+      if (!Number.isNaN(zeit) && zeit > juengster) juengster = zeit
+    }
+  }
+  if (!Number.isFinite(juengster)) return null
+  return new Date(juengster - DELTA_SPIELRAUM_MS).toISOString()
+}
+
+/**
+ * Die Delta in den Bestand einfuegen: was es schon gibt, wird ersetzt, Neues
+ * kommt dazu, sortiert wie die Abfrage selbst (neueste zuerst; ohne
+ * Erstelldatum zuletzt). Eine geloeschte Zeile bleibt bis zum naechsten
+ * Laden der Seite stehen — die Endpunkte loeschen keine Meldung, sie verwerfen.
+ */
+export function fuegeMeldungenEin<T extends Gestempelt>(bestand: readonly T[], delta: readonly T[]): T[] {
+  if (delta.length === 0) return [...bestand]
+  const neu = new Map(delta.map((m) => [m.id, m]))
+  const ersetzt = bestand.map((m) => {
+    const frisch = neu.get(m.id)
+    if (frisch === undefined) return m
+    neu.delete(m.id)
+    return frisch
+  })
+  if (neu.size === 0) return ersetzt
+  const zeit = (m: T) => (m.date_created === null ? Number.NEGATIVE_INFINITY : Date.parse(m.date_created))
+  // Stabil: gleiche Stempel behalten ihre Reihenfolge.
+  return [...neu.values(), ...ersetzt].sort((a, b) => {
+    const abstand = zeit(b) - zeit(a)
+    return Number.isNaN(abstand) ? 0 : abstand
+  })
+}
+
 export interface Fortschritt {
   fertig: number
   gesamt: number

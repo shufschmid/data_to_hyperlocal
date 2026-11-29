@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useMutation, useQuery } from '@apollo/client/react'
+import { useApolloClient, useMutation, useQuery } from '@apollo/client/react'
 import Accordion from '@mui/material/Accordion'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import AccordionSummary from '@mui/material/AccordionSummary'
@@ -34,6 +34,7 @@ import {
   VEREINE_QUERY,
   SPIELE_QUERY,
   ALLE_MELDUNGEN_QUERY,
+  MELDUNGEN_SEIT_QUERY,
   ENTSORGUNGSKALENDER_QUERY,
   ENTSORGUNGSTERMINE_QUERY,
   WOCHENBLAETTER_QUERY,
@@ -99,6 +100,8 @@ import {
 import {
   anzahlBeschaeftigt,
   bleibtAufDemTisch,
+  deltaAb,
+  fuegeMeldungenEin,
   istBeschaeftigt,
   meldungenNachLauf,
   meldungenNachSuedanflug,
@@ -384,6 +387,30 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
   const alleMeldungen = useQuery<AlleMeldungenErgebnis>(ALLE_MELDUNGEN_QUERY, {
     fetchPolicy: LIVE_FETCH_POLICY
   })
+  // Der Vollbestand (gemessen 2'442 Meldungen, 4,7 MB) kommt EINMAL, beim Laden
+  // der Seite. Danach nur noch, was sich bewegt hat: die Delta seit dem
+  // juengsten Stempel im Bestand, in den Cache der grossen Abfrage eingefuegt.
+  // Vorher holte jeder Klick alles neu, und der Knopf blieb so lange gesperrt.
+  const apollo = useApolloClient()
+  const meldungenVollLaden = alleMeldungen.refetch
+  const ladeMeldungenNach = useCallback(async () => {
+    const bestand = apollo.readQuery<AlleMeldungenErgebnis>({ query: ALLE_MELDUNGEN_QUERY })
+    const seit = bestand === null ? null : deltaAb(bestand.meldungen)
+    if (seit === null) {
+      await meldungenVollLaden()
+      return
+    }
+    const antwort = await apollo.query<AlleMeldungenErgebnis>({
+      query: MELDUNGEN_SEIT_QUERY,
+      variables: { seit },
+      fetchPolicy: 'no-cache'
+    })
+    const delta = antwort.data?.meldungen ?? []
+    if (delta.length === 0) return
+    apollo.cache.updateQuery<AlleMeldungenErgebnis>({ query: ALLE_MELDUNGEN_QUERY }, (alt) =>
+      alt === null ? alt : { ...alt, meldungen: fuegeMeldungenEin(alt.meldungen, delta) }
+    )
+  }, [apollo, meldungenVollLaden])
   const kalender = useQuery<EntsorgungskalenderErgebnis>(ENTSORGUNGSKALENDER_QUERY, {
     fetchPolicy: LIVE_FETCH_POLICY
   })
@@ -459,13 +486,13 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
       void termineNeuLaden()
       // Die Erinnerungen sind das Ergebnis des Schreibens — ohne dieses
       // Nachladen stuenden sie erst beim naechsten Klick da.
-      void alleMeldungen.refetch()
+      void ladeMeldungenNach()
     }
     warAusgelesen.current = wirdAusgelesen
     if (!wirdAusgelesen) return
     startPolling(10_000)
     return () => stopPolling()
-  }, [wirdAusgelesen, startPolling, stopPolling, termineNeuLaden])
+  }, [wirdAusgelesen, startPolling, stopPolling, termineNeuLaden, ladeMeldungenNach])
   // Same story for the press review: fetching and inventorying an issue runs
   // detached on the server, so the tab polls while any issue reports it.
   const wirdInventarisiert = (wochenblaetter.data?.wochenblaetter ?? []).some((blatt) =>
@@ -512,7 +539,6 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
   // haengender Lauf und war keiner.
   const wirdGeschrieben = istBeschaeftigt(meldungenAlle)
   const offeneMeldungen = anzahlBeschaeftigt(meldungenAlle)
-  const { startPolling: meldungPollingStart, stopPolling: meldungPollingStop } = alleMeldungen
   const laeufeNeuLaden = laeufe.refetch
   const warBeschaeftigt = useRef(false)
   useEffect(() => {
@@ -521,9 +547,11 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
     if (warBeschaeftigt.current && !wirdGeschrieben) void laeufeNeuLaden()
     warBeschaeftigt.current = wirdGeschrieben
     if (!wirdGeschrieben) return
-    meldungPollingStart(5_000)
-    return () => meldungPollingStop()
-  }, [wirdGeschrieben, meldungPollingStart, meldungPollingStop, laeufeNeuLaden])
+    // Die Delta, nicht der Vollbestand: der brauchte gemessen laenger als die
+    // fuenf Sekunden des Takts, und die Abfragen stauten sich.
+    const takt = setInterval(() => void ladeMeldungenNach().catch(() => undefined), 5_000)
+    return () => clearInterval(takt)
+  }, [wirdGeschrieben, ladeMeldungenNach, laeufeNeuLaden])
   const berichteZuLauf = meldungenNachLauf(meldungenAlle)
   const berichteZuSuedanflug = meldungenNachSuedanflug(meldungenAlle)
   const berichteZuAbstimmung = meldungenNachAbstimmung(meldungenAlle)
@@ -629,7 +657,7 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
     // rejected row stayed on screen until the next load.
     await Promise.all([
       laeufe.refetch(),
-      alleMeldungen.refetch(),
+      ladeMeldungenNach(),
       datensaetze.refetch(),
       sendungskandidaten.refetch(),
       amtsblatt.refetch(),
@@ -643,7 +671,7 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
     ])
   }, [
     laeufe,
-    alleMeldungen,
+    ladeMeldungenNach,
     datensaetze,
     sendungskandidaten,
     amtsblatt,
@@ -747,7 +775,7 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
     }
   }, [])
   const wochenblaetterRefetch = wochenblaetter.refetch
-  const formulierAlleMeldungenRefetch = alleMeldungen.refetch
+  const formulierAlleMeldungenRefetch = ladeMeldungenNach
   const formulierWarUnterwegs = useRef(false)
   useEffect(() => {
     const unterwegs = formulierStatus?.laeuft === true
@@ -780,7 +808,7 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
   }, [ladeGemeindeseitenLauf])
   const gemeindeseitenRefetch = gemeindeseiten.refetch
   const gemeindenRefetch = gemeinden.refetch
-  const alleMeldungenRefetch = alleMeldungen.refetch
+  const alleMeldungenRefetch = ladeMeldungenNach
   // Es ist EIN Lauf: dieselbe Operation liest die Newsseite und die Kalender
   // derselben Gemeinde. Also laedt sein Ende beide Tische neu — und die
   // Kalenderzeilen dazu, weil deren Statuszeilen dort geschrieben werden.
@@ -1559,11 +1587,11 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
               // stumm („Wird geschrieben …“ erschien nie) und ein Fehler
               // landete nirgends.
               await fuehreAus('spielberichte')
-              await Promise.all([spiele.refetch(), alleMeldungen.refetch()])
+              await Promise.all([spiele.refetch(), ladeMeldungenNach()])
             }}
             onAllePublizieren={async () => {
               await fuehreAus('spielberichte/publizieren')
-              await alleMeldungen.refetch()
+              await ladeMeldungenNach()
             }}
             onChat={async (id, anweisung) => {
               await fuehreAus(`meldungen/${id}/chat`, { anweisung })
@@ -1669,15 +1697,11 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             onPruefen={async () => {
               // The run also writes the drafts from the threshold up.
               await fuehreAus('wochenblaetter/pruefen')
-              await Promise.all([
-                wochenblaetter.refetch(),
-                recherchehinweise.refetch(),
-                alleMeldungen.refetch()
-              ])
+              await Promise.all([wochenblaetter.refetch(), recherchehinweise.refetch(), ladeMeldungenNach()])
             }}
             onAllePublizieren={async () => {
               await fuehreAus('wochenblaetter/publizieren')
-              await Promise.all([wochenblaetter.refetch(), alleMeldungen.refetch()])
+              await Promise.all([wochenblaetter.refetch(), ladeMeldungenNach()])
             }}
             onInventar={async (id) => {
               await fuehreAus(`ausgaben/${id}/inventar`)
@@ -1685,7 +1709,7 @@ export function RedaktionPanel({ onSitzungEnde, blogRuf = 0 }: RedaktionPanelPro
             }}
             onMeldung={async (id, koerper) => {
               await fuehreAus(`kandidaten/${id}/meldung`, koerper)
-              await Promise.all([wochenblaetter.refetch(), alleMeldungen.refetch()])
+              await Promise.all([wochenblaetter.refetch(), ladeMeldungenNach()])
             }}
             onAblehnen={async (id, grund, kommentar) => {
               await fuehreAus(`kandidaten/${id}/ablehnen`, {
