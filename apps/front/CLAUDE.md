@@ -27,6 +27,7 @@ apps/front/src/
 │   ├── providers.tsx        'use client': ApolloProvider + ThemeProvider
 │   ├── page.tsx             renders <AppShell />
 │   ├── robots.ts            robots.txt — lets crawlers IN so they can read the noindex
+│   ├── grafik/              PUBLIC, framable by anyone — the vote graphic of a Sunday (no AppShell, always light)
 │   └── api/                 route handlers — proxies, nothing else
 │       ├── auth/{login,logout,session}/
 │       ├── auth/editor/       PUBLIC — the way in from the We.Publish editor
@@ -34,6 +35,7 @@ apps/front/src/
 │       ├── redaktion/[...pfad]/  calls the extension endpoint (allowlisted)
 │       ├── v1/[...pfad]/         GET-only window onto the public API — the blog as the Dorfkönig sees it
 │       ├── freigabe/             PUBLIC — the counter-check link
+│       ├── grafik/[tag]/         PUBLIC, GET only — the vote graphic's answer for the export dialog (a proxy of `/grafik/v1/abstimmung`)
 │       └── health/          docker healthcheck
 ├── components/              MUI components; *.test.tsx next to them
 ├── graphql/                 gql documents + result types, one file per collection
@@ -41,7 +43,9 @@ apps/front/src/
     ├── apollo.ts            client factory (points at /api/graphql)
     ├── theme.ts             the single MUI theme
     ├── redaktion.ts         pure presentation helpers (tested)
-    ├── public.server.ts     server-only: the few unauthenticated paths (approval, editor door)
+    ├── public.server.ts     server-only: the few unauthenticated paths (approval, editor door, vote graphic)
+    ├── grafik.ts            pure: the vote graphic's contract copy and SVG layout model — one Vorlage (`grafikModell`) and the briefing image (`briefingModell`), both 432 units wide (tested)
+    ├── grafikExport.ts      SVG → PNG in the browser (canvas), 1080 px wide (2.5 times, `PNG_BREITE`), no dependency
     ├── directus.server.ts   server-only: login/refresh/logout/fetch
     ├── session.server.ts    server-only: the two httpOnly cookies, or the marker in the frame
     ├── marke.server.ts      server-only: seals/opens the session marker (tested)
@@ -150,7 +154,55 @@ SAMEORIGIN`, no frame, cookies `SameSite=Lax`. Set, two things change together
   of constraint 7 in the root CLAUDE.md.
 - **Nothing in this app may be indexed.** (Until 12 October 2026 a public
   page was UNLISTED rather than secret; it is gone — the public API is
-  the one public door, and the in-app blog is its live view behind the login.)
+  the one public door for articles, and the in-app blog is its live view
+  behind the login. The vote graphic `/grafik/<tag>` (30 November 2026) is
+  public too and carries no article: open data of the Federal Chancellery,
+  no session, no action, `noindex` like the rest. It is the one path the
+  middleware sends `Content-Security-Policy: frame-ancestors *` for, instead
+  of `rahmenKopfzeilen` (`grafikKopfzeilen`, `istGrafikPfad` in
+  `lib/einbettung.ts`) — any municipality portal may frame it; there is
+  nothing in it a click could misuse. Inside a frame it reports the height of
+  its CONTENT (never `documentElement.scrollHeight`, which is at least the
+  frame's own height, so the frame could only grow). It shows the graphic
+  and nothing else (since 30 November 2026, the newsroom's «weniger ist
+  mehr»): no buttons, no download, no table — `?vorlage=` draws one Vorlage,
+  without it the briefing image of the whole view, one layout 432 units wide
+  drawn at full width up to 576 px; a popular initiative is titled by its
+  name alone (`kurzTitel`), the full title stays the accessible name (the
+  svg's in a single graphic, every map area's in the briefing image). Since
+  3 December 2026 every Vorlage is one BLOCK (`vorlagenBlock`, shared by the
+  single graphic and the briefing image), shaped in four rounds with the
+  newsroom that day: the map (130 units wide, `KARTE_BREITE`; none for a
+  municipality's own Vorlage, and in the briefing none for a tie-break,
+  `mitKarte`) at the top right, its topmost point level with the top of the
+  title's capitals; to its left the title and the verdict, each line as long
+  as the map's OUTLINE allows at its height (`kartenStrecken` parses the
+  paths once, `linkerRand` answers the leftmost x in a band — and the map's
+  labels count too); the bars at the map's foot, the last row level with its
+  lowest point, ending before the outline (in the briefing one edge for all
+  blocks, `balkenGrenze`, so the bars stay flush), or after the text where it
+  reaches further down — and then still short of the map's foot, or the line
+  would run back across the figures. Only Basel is named on a map (the
+  map's `orientierung` flag; at 130 units the eleven names did not fit). In
+  a municipality's view its row stands in a thin box and a straight line
+  runs from the middle of the box's right side to a dot at the municipality
+  (`verweis`) — the newsroom's words: nobody recognised the outlined area
+  at a glance; the map's labels are drawn last, so a line passing Basel
+  disappears behind its halo. A test checks every view of the five real days
+  for text or bars inside the outline, the box touching another row, and the
+  line crossing a text.
+  The PNG (1080 px, `PNG_BREITE` — 2.5 times the 432 units) and the embed codes are the workspace's: «Grafiken» on
+  the vote row opens `components/GrafikAusfuhr.tsx`, which reads the day
+  through `app/api/grafik/[tag]` (the same public door, GET only, the day
+  checked first).
+  Every result of loading the day — a failure too — renders through
+  `components/GrafikLaden.tsx`, at the same place in the tree, so it stays
+  mounted across the minute's `router.refresh()`: it keeps the last good
+  answer on screen with a status line when a reload fails, owns the reload
+  (`weiterLaden`: on the day itself while not `fertig` or while the last
+  load failed for a reason that may pass) and reports the height. An early
+  return in the page would unmount it after one failed refresh and stop
+  every open page and embed for good.)
   Three pieces say so and they have to stay consistent — the `X-Robots-Tag`
   header on `/:path*` in `next.config.ts` (`noindex, nofollow, noarchive`), the
   `robots` metadata in the root layout (inherited by every page, `googleBot`

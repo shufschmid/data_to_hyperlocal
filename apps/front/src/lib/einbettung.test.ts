@@ -1,4 +1,10 @@
-import { cookieOptionen, erlaubteUrspruenge, rahmenKopfzeilen } from './einbettung'
+import {
+  cookieOptionen,
+  erlaubteUrspruenge,
+  grafikKopfzeilen,
+  istGrafikPfad,
+  rahmenKopfzeilen
+} from './einbettung'
 
 describe('erlaubteUrspruenge', () => {
   it('nimmt mehrere Ursprünge, durch Leerraum getrennt', () => {
@@ -66,5 +72,21 @@ describe('cookieOptionen', () => {
 
   it('bleibt bei lax, wenn die Liste nur Unbrauchbares enthaelt', () => {
     expect(cookieOptionen('http://unsicher.ch', false)).toEqual({ sameSite: 'lax', secure: false })
+  })
+})
+
+describe('grafikKopfzeilen', () => {
+  it('lässt jede Seite die Abstimmungsgrafik einbetten — nur mit der CSP, nie mit X-Frame-Options', () => {
+    const kopf = grafikKopfzeilen()
+    expect(kopf).toEqual([{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }])
+    expect(kopf.some((k) => k.key === 'X-Frame-Options')).toBe(false)
+  })
+
+  it('gilt für /grafik und darunter, nicht für Pfade, die nur so anfangen', () => {
+    expect(istGrafikPfad('/grafik')).toBe(true)
+    expect(istGrafikPfad('/grafik/2026-11-29')).toBe(true)
+    expect(istGrafikPfad('/grafikfoo')).toBe(false)
+    expect(istGrafikPfad('/')).toBe(false)
+    expect(istGrafikPfad('/api/grafik')).toBe(false)
   })
 })

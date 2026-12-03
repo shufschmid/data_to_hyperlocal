@@ -65,6 +65,24 @@ export function rahmenKopfzeilen(roh: string): Kopfzeile[] {
   ]
 }
 
+/**
+ * The frame header of `/grafik`: ANY site may embed the vote graphics.
+ *
+ * Deliberate, and safe for this path alone: the page shows the Federal
+ * Chancellery's open data and a map, carries no session and offers nothing
+ * that acts — so a page framing it can trick nobody into a click that does
+ * anything (clickjacking without an effect). The CSP alone, never together
+ * with `X-Frame-Options`, which would contradict it.
+ */
+export function grafikKopfzeilen(): Kopfzeile[] {
+  return [{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }]
+}
+
+/** `/grafik` and everything below it — and not `/grafikfoo`. */
+export function istGrafikPfad(pfad: string): boolean {
+  return pfad === '/grafik' || pfad.startsWith('/grafik/')
+}
+
 export interface CookieOptionen {
   sameSite: 'lax' | 'none'
   secure: boolean

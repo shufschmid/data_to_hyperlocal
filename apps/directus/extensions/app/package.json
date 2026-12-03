@@ -137,6 +137,11 @@
         "source": "src/endpoints/veranstaltungen/index.ts"
       },
       {
+        "type": "endpoint",
+        "name": "grafik",
+        "source": "src/endpoints/grafik/index.ts"
+      },
+      {
         "type": "hook",
         "name": "kandidat-gemeinde",
         "source": "src/hooks/kandidat-gemeinde/index.ts"
@@ -224,7 +229,8 @@
     "add": "directus-extension add",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "karte": "node --experimental-strip-types scripts/regionkarte.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

@@ -62,6 +62,32 @@ describe('Zeitleiste — Abstimmung', () => {
     expect(screen.getByText(/40 von 86 Gemeinden ausgezählt/)).toBeInTheDocument()
   })
 
+  it('öffnet die Grafiken des Tages in einem Dialog', async () => {
+    const vorher = global.fetch
+    const abruf = jest.fn().mockResolvedValue({ status: 503, json: async () => null })
+    global.fetch = abruf as unknown as typeof fetch
+    try {
+      zeige([vorlage()])
+
+      expect(screen.queryByRole('link', { name: 'Grafiken' })).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Grafiken' }))
+      expect(screen.getByRole('dialog')).toHaveTextContent('Grafiken vom 27. September 2026')
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'Die Resultate konnten gerade nicht gelesen werden.'
+      )
+      expect(abruf).toHaveBeenCalledWith('/api/grafik/2026-09-27', expect.anything())
+    } finally {
+      global.fetch = vorher
+    }
+  })
+
+  it('bietet die Grafiken auch, wenn keine bespielte Gemeinde im Datensatz steht', () => {
+    zeige([vorlage({ gemeindezahlen: [] })])
+
+    expect(screen.getByRole('button', { name: 'Grafiken' })).toBeInTheDocument()
+    expect(screen.getByText('Keine bespielte Gemeinde steht in diesem Datensatz.')).toBeInTheDocument()
+  })
+
   it('bietet einen Knopf nur für die ausgezählte Gemeinde', () => {
     zeige([vorlage()])
 

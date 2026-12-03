@@ -20,6 +20,7 @@ import {
 import { LaufBerichte } from './LaufBerichte'
 import { MeldungKarte, type MeldungAktion, type MeldungAktionKoerper } from './MeldungKarte'
 import { EigeneMeldungKnopf } from './EigeneMeldung'
+import { GrafikAusfuhr } from './GrafikAusfuhr'
 import type { MeldungErzeugenKoerper } from '@/lib/eigene'
 
 // Woher unser Material kommt — in einer Liste, nach Datum.
@@ -580,19 +581,38 @@ function Abstimmung({
   onChat,
   onAktion
 }: AbstimmungProps) {
+  const [grafikOffen, setGrafikOffen] = useState(false)
   const abstimmungId = eintrag.abstimmungId
   if (abstimmungId === null) return null
 
+  // The day's graphics — the briefing image of every view as PNG, the embed
+  // codes, the public pages — in a dialog of their own, read from VoteInfo,
+  // not from this row.
+  const tag = eintrag.datum === null ? null : eintrag.datum.slice(0, 10)
+  const grafiken =
+    tag === null ? null : (
+      <>
+        <Button size="small" onClick={() => setGrafikOffen(true)} sx={{ px: 0, minWidth: 0 }}>
+          Grafiken
+        </Button>
+        {grafikOffen && <GrafikAusfuhr tag={tag} offen onSchliessen={() => setGrafikOffen(false)} />}
+      </>
+    )
+
   if (eintrag.abstimmungsgemeinden.length === 0) {
     return (
-      <Typography variant="body2" color="text.secondary" sx={{ pt: 0.5 }}>
-        Keine bespielte Gemeinde steht in diesem Datensatz.
-      </Typography>
+      <Stack spacing={0.5} sx={{ pt: 0.5 }}>
+        {grafiken}
+        <Typography variant="body2" color="text.secondary">
+          Keine bespielte Gemeinde steht in diesem Datensatz.
+        </Typography>
+      </Stack>
     )
   }
 
   return (
     <Stack spacing={1} sx={{ pt: 0.5 }}>
+      <Box>{grafiken}</Box>
       {eintrag.beschreibung !== null && eintrag.beschreibung !== '' && (
         <Typography variant="body2" color="text.secondary">
           {eintrag.beschreibung}

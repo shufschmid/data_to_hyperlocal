@@ -1,6 +1,7 @@
 import 'server-only'
 import { NextResponse } from 'next/server'
 import { directusUrl } from './directus.server'
+import { istTag, leseGrafikAntwort, type Geladen } from './grafik'
 
 // The paths into Directus that carry no session — kept few, kept narrow.
 //
@@ -18,7 +19,14 @@ import { directusUrl } from './directus.server'
 // coming out of the We.Publish editor is not signed in yet — that is the whole
 // point of the door — and the endpoint authenticates the editor's own token
 // itself (audience, signature via `userinfo`, an existing active Directus user).
-const ERLAUBTE_PFADE = ['/redaktion/freigabe', '/redaktion/editor-zugang']
+//
+// `/grafik/v1/abstimmung` is the third: the vote graphic, read by the server
+// component of `/grafik/<tag>` (`holeAbstimmungsgrafik` below) and by the
+// workspace's export dialog through `app/api/grafik/[tag]`. The endpoint
+// is public by design — open data of the Federal Chancellery and a static
+// map, no collection read, no write — and the date is validated before a
+// request goes out.
+const ERLAUBTE_PFADE = ['/redaktion/freigabe', '/redaktion/editor-zugang', '/grafik/v1/abstimmung']
 
 function istErlaubt(pfad: string): boolean {
   // `startsWith` alone would let "/redaktion/freigabe-etwas-anderes" through,
@@ -57,6 +65,27 @@ export async function publicToDirectus(path: string, request: PublicRequest): Pr
       'X-Robots-Tag': 'noindex, nofollow'
     }
   })
+}
+
+/**
+ * The vote graphic's answer for a day, for the server component of
+ * `/grafik/<tag>`. Never throws: a missing `DIRECTUS_URL`, a dead socket or a
+ * refusal becomes the German sentence the page shows (`leseGrafikAntwort`).
+ */
+export async function holeAbstimmungsgrafik(tag: string): Promise<Geladen> {
+  const pfad = `/grafik/v1/abstimmung/${tag}`
+  if (!istTag(tag) || !istErlaubt(pfad))
+    return { ok: false, meldung: 'Diesen Tag gibt es nicht.', voruebergehend: false }
+  try {
+    const antwort = await fetch(`${directusUrl()}${pfad}`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
+    })
+    const koerper: unknown = await antwort.json().catch(() => null)
+    return leseGrafikAntwort(antwort.status, koerper)
+  } catch {
+    return { ok: false, meldung: 'Die Resultate konnten gerade nicht gelesen werden.', voruebergehend: true }
+  }
 }
 
 export function problemOeffentlich(status: number, message: string): NextResponse {

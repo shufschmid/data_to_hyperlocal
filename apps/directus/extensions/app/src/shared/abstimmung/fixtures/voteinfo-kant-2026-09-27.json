@@ -1,0 +1,1194 @@
+{
+  "abstimmtag": "20260927",
+  "timestamp": "2026-10-01T09:10:20",
+  "spatial_reference": [
+    {
+      "spatial_unit": "kant",
+      "spatial_date": "1979-01-01"
+    },
+    {
+      "spatial_unit": "bezk",
+      "spatial_date": "2026-01-01"
+    },
+    {
+      "spatial_unit": "voge",
+      "spatial_date": "2026-01-01"
+    }
+  ],
+  "kantone": [
+    {
+      "geoLevelnummer": 12,
+      "geoLevelname": "BS",
+      "nochKeineInformation": false,
+      "vorlagen": [
+        {
+          "vorlagenId": 615682,
+          "reihenfolgeAnzeige": 1,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Kantonale Initiative «JA zur Durchsetzung von Recht und Ordnung – NEIN zum Chaotentum (Anti-Chaoten-Initiative)»"
+            },
+            {
+              "langKey": "fr",
+              "text": " "
+            },
+            {
+              "langKey": "it",
+              "text": " "
+            },
+            {
+              "langKey": "rm",
+              "text": " "
+            },
+            {
+              "langKey": "en",
+              "text": " "
+            }
+          ],
+          "vorlageBeendet": true,
+          "vorlageAngenommen": false,
+          "vorlagenArtId": 0,
+          "hauptvorlagenId": null,
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 35.679074353,
+            "jaStimmenAbsolut": 19180,
+            "neinStimmenAbsolut": 34577,
+            "stimmbeteiligungInProzent": 52.405053621,
+            "eingelegteStimmzettel": 54877,
+            "anzahlStimmberechtigte": 104717,
+            "gueltigeStimmen": 53757
+          },
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": "2701",
+              "geoLevelname": "Basel",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 33.890610677,
+                "jaStimmenAbsolut": 15528,
+                "neinStimmenAbsolut": 30290,
+                "stimmbeteiligungInProzent": 51.521626593,
+                "eingelegteStimmzettel": 46777,
+                "anzahlStimmberechtigte": 90791,
+                "gueltigeStimmen": 45818
+              }
+            },
+            {
+              "geoLevelnummer": "2702",
+              "geoLevelname": "Bettingen",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 47.566371681,
+                "jaStimmenAbsolut": 215,
+                "neinStimmenAbsolut": 237,
+                "stimmbeteiligungInProzent": 60.333761232,
+                "eingelegteStimmzettel": 470,
+                "anzahlStimmberechtigte": 779,
+                "gueltigeStimmen": 452
+              }
+            },
+            {
+              "geoLevelnummer": "2703",
+              "geoLevelname": "Riehen",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 45.906237478,
+                "jaStimmenAbsolut": 3437,
+                "neinStimmenAbsolut": 4050,
+                "stimmbeteiligungInProzent": 58.036053853,
+                "eingelegteStimmzettel": 7630,
+                "anzahlStimmberechtigte": 13147,
+                "gueltigeStimmen": 7487
+              }
+            }
+          ]
+        },
+        {
+          "vorlagenId": 615683,
+          "reihenfolgeAnzeige": 2,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Kantonale Initiative «Für die Einrichtung eines Sammlungszentrums im Rundhofgebäude der Messe Basel (Sammlungszentrum-Volksinitiative)»"
+            },
+            {
+              "langKey": "fr",
+              "text": " "
+            },
+            {
+              "langKey": "it",
+              "text": " "
+            },
+            {
+              "langKey": "rm",
+              "text": " "
+            },
+            {
+              "langKey": "en",
+              "text": " "
+            }
+          ],
+          "vorlageBeendet": true,
+          "vorlageAngenommen": false,
+          "vorlagenArtId": 0,
+          "hauptvorlagenId": null,
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 13.152356082,
+            "jaStimmenAbsolut": 6749,
+            "neinStimmenAbsolut": 44565,
+            "stimmbeteiligungInProzent": 52.405053621,
+            "eingelegteStimmzettel": 54877,
+            "anzahlStimmberechtigte": 104717,
+            "gueltigeStimmen": 51314
+          },
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": "2701",
+              "geoLevelname": "Basel",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 13.663983857,
+                "jaStimmenAbsolut": 5959,
+                "neinStimmenAbsolut": 37652,
+                "stimmbeteiligungInProzent": 51.521626593,
+                "eingelegteStimmzettel": 46777,
+                "anzahlStimmberechtigte": 90791,
+                "gueltigeStimmen": 43611
+              }
+            },
+            {
+              "geoLevelnummer": "2702",
+              "geoLevelname": "Bettingen",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 7.96460177,
+                "jaStimmenAbsolut": 36,
+                "neinStimmenAbsolut": 416,
+                "stimmbeteiligungInProzent": 60.333761232,
+                "eingelegteStimmzettel": 470,
+                "anzahlStimmberechtigte": 779,
+                "gueltigeStimmen": 452
+              }
+            },
+            {
+              "geoLevelnummer": "2703",
+              "geoLevelname": "Riehen",
+              "geoLevelParentnummer": "1200",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 10.398565715,
+                "jaStimmenAbsolut": 754,
+                "neinStimmenAbsolut": 6497,
+                "stimmbeteiligungInProzent": 58.036053853,
+                "eingelegteStimmzettel": 7630,
+                "anzahlStimmberechtigte": 13147,
+                "gueltigeStimmen": 7251
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "geoLevelnummer": 13,
+      "geoLevelname": "BL",
+      "nochKeineInformation": false,
+      "vorlagen": [
+        {
+          "vorlagenId": 603131,
+          "reihenfolgeAnzeige": 1,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe"
+            },
+            {
+              "langKey": "fr",
+              "text": " "
+            },
+            {
+              "langKey": "it",
+              "text": " "
+            },
+            {
+              "langKey": "rm",
+              "text": " "
+            },
+            {
+              "langKey": "en",
+              "text": " "
+            }
+          ],
+          "vorlageBeendet": true,
+          "vorlageAngenommen": false,
+          "vorlagenArtId": 0,
+          "hauptvorlagenId": null,
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 31.748384419,
+            "jaStimmenAbsolut": 21420,
+            "neinStimmenAbsolut": 46048,
+            "stimmbeteiligungInProzent": 37.857139166,
+            "eingelegteStimmzettel": 73260,
+            "anzahlStimmberechtigte": 193517,
+            "gueltigeStimmen": 68479
+          },
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": "2761",
+              "geoLevelname": "Aesch (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 29.353680431,
+                "jaStimmenAbsolut": 654,
+                "neinStimmenAbsolut": 1574,
+                "stimmbeteiligungInProzent": 34.021646255,
+                "eingelegteStimmzettel": 2389,
+                "anzahlStimmberechtigte": 7022,
+                "gueltigeStimmen": 2256
+              }
+            },
+            {
+              "geoLevelnummer": "2762",
+              "geoLevelname": "Allschwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 28.162511542,
+                "jaStimmenAbsolut": 1220,
+                "neinStimmenAbsolut": 3112,
+                "stimmbeteiligungInProzent": 36.724359459,
+                "eingelegteStimmzettel": 4859,
+                "anzahlStimmberechtigte": 13231,
+                "gueltigeStimmen": 4408
+              }
+            },
+            {
+              "geoLevelnummer": "2763",
+              "geoLevelname": "Arlesheim",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 28.750522357,
+                "jaStimmenAbsolut": 688,
+                "neinStimmenAbsolut": 1705,
+                "stimmbeteiligungInProzent": 41.26984127,
+                "eingelegteStimmzettel": 2626,
+                "anzahlStimmberechtigte": 6363,
+                "gueltigeStimmen": 2441
+              }
+            },
+            {
+              "geoLevelnummer": "2765",
+              "geoLevelname": "Binningen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 28.761174968,
+                "jaStimmenAbsolut": 1126,
+                "neinStimmenAbsolut": 2789,
+                "stimmbeteiligungInProzent": 43.664122137,
+                "eingelegteStimmzettel": 4290,
+                "anzahlStimmberechtigte": 9825,
+                "gueltigeStimmen": 3983
+              }
+            },
+            {
+              "geoLevelnummer": "2766",
+              "geoLevelname": "Birsfelden",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 25.226860254,
+                "jaStimmenAbsolut": 417,
+                "neinStimmenAbsolut": 1236,
+                "stimmbeteiligungInProzent": 31.425685911,
+                "eingelegteStimmzettel": 1867,
+                "anzahlStimmberechtigte": 5941,
+                "gueltigeStimmen": 1687
+              }
+            },
+            {
+              "geoLevelnummer": "2767",
+              "geoLevelname": "Bottmingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.936339523,
+                "jaStimmenAbsolut": 602,
+                "neinStimmenAbsolut": 1283,
+                "stimmbeteiligungInProzent": 46.960942917,
+                "eingelegteStimmzettel": 2032,
+                "anzahlStimmberechtigte": 4327,
+                "gueltigeStimmen": 1911
+              }
+            },
+            {
+              "geoLevelnummer": "2768",
+              "geoLevelname": "Ettingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.714285714,
+                "jaStimmenAbsolut": 485,
+                "neinStimmenAbsolut": 873,
+                "stimmbeteiligungInProzent": 39.281028601,
+                "eingelegteStimmzettel": 1497,
+                "anzahlStimmberechtigte": 3811,
+                "gueltigeStimmen": 1383
+              }
+            },
+            {
+              "geoLevelnummer": "2769",
+              "geoLevelname": "Münchenstein",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 30.236159504,
+                "jaStimmenAbsolut": 781,
+                "neinStimmenAbsolut": 1802,
+                "stimmbeteiligungInProzent": 35.856159938,
+                "eingelegteStimmzettel": 2762,
+                "anzahlStimmberechtigte": 7703,
+                "gueltigeStimmen": 2617
+              }
+            },
+            {
+              "geoLevelnummer": "2770",
+              "geoLevelname": "Muttenz",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 32.453691956,
+                "jaStimmenAbsolut": 1279,
+                "neinStimmenAbsolut": 2662,
+                "stimmbeteiligungInProzent": 35.860979463,
+                "eingelegteStimmzettel": 4313,
+                "anzahlStimmberechtigte": 12027,
+                "gueltigeStimmen": 4001
+              }
+            },
+            {
+              "geoLevelnummer": "2771",
+              "geoLevelname": "Oberwil (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.580804517,
+                "jaStimmenAbsolut": 895,
+                "neinStimmenAbsolut": 1939,
+                "stimmbeteiligungInProzent": 40.782422294,
+                "eingelegteStimmzettel": 3044,
+                "anzahlStimmberechtigte": 7464,
+                "gueltigeStimmen": 2877
+              }
+            },
+            {
+              "geoLevelnummer": "2772",
+              "geoLevelname": "Pfeffingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 36.754507628,
+                "jaStimmenAbsolut": 265,
+                "neinStimmenAbsolut": 456,
+                "stimmbeteiligungInProzent": 44.122756225,
+                "eingelegteStimmzettel": 762,
+                "anzahlStimmberechtigte": 1727,
+                "gueltigeStimmen": 729
+              }
+            },
+            {
+              "geoLevelnummer": "2773",
+              "geoLevelname": "Reinach (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.156462585,
+                "jaStimmenAbsolut": 1374,
+                "neinStimmenAbsolut": 3036,
+                "stimmbeteiligungInProzent": 35.575927843,
+                "eingelegteStimmzettel": 4812,
+                "anzahlStimmberechtigte": 13526,
+                "gueltigeStimmen": 4477
+              }
+            },
+            {
+              "geoLevelnummer": "2774",
+              "geoLevelname": "Schönenbuch",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.691648822,
+                "jaStimmenAbsolut": 148,
+                "neinStimmenAbsolut": 319,
+                "stimmbeteiligungInProzent": 47.502270663,
+                "eingelegteStimmzettel": 523,
+                "anzahlStimmberechtigte": 1101,
+                "gueltigeStimmen": 476
+              }
+            },
+            {
+              "geoLevelnummer": "2775",
+              "geoLevelname": "Therwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 30.888183981,
+                "jaStimmenAbsolut": 779,
+                "neinStimmenAbsolut": 1743,
+                "stimmbeteiligungInProzent": 38.615560641,
+                "eingelegteStimmzettel": 2700,
+                "anzahlStimmberechtigte": 6992,
+                "gueltigeStimmen": 2562
+              }
+            },
+            {
+              "geoLevelnummer": "2785",
+              "geoLevelname": "Duggingen",
+              "geoLevelParentnummer": "1302",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 36.339522546,
+                "jaStimmenAbsolut": 137,
+                "neinStimmenAbsolut": 240,
+                "stimmbeteiligungInProzent": 38.05476865,
+                "eingelegteStimmzettel": 403,
+                "anzahlStimmberechtigte": 1059,
+                "gueltigeStimmen": 381
+              }
+            },
+            {
+              "geoLevelnummer": "2822",
+              "geoLevelname": "Augst",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 27.2,
+                "jaStimmenAbsolut": 68,
+                "neinStimmenAbsolut": 182,
+                "stimmbeteiligungInProzent": 38.472032742,
+                "eingelegteStimmzettel": 282,
+                "anzahlStimmberechtigte": 733,
+                "gueltigeStimmen": 258
+              }
+            },
+            {
+              "geoLevelnummer": "2824",
+              "geoLevelname": "Frenkendorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 28.597785978,
+                "jaStimmenAbsolut": 310,
+                "neinStimmenAbsolut": 774,
+                "stimmbeteiligungInProzent": 33.474456675,
+                "eingelegteStimmzettel": 1186,
+                "anzahlStimmberechtigte": 3543,
+                "gueltigeStimmen": 1099
+              }
+            },
+            {
+              "geoLevelnummer": "2825",
+              "geoLevelname": "Füllinsdorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.942327497,
+                "jaStimmenAbsolut": 349,
+                "neinStimmenAbsolut": 622,
+                "stimmbeteiligungInProzent": 38.790560472,
+                "eingelegteStimmzettel": 1052,
+                "anzahlStimmberechtigte": 2712,
+                "gueltigeStimmen": 985
+              }
+            },
+            {
+              "geoLevelnummer": "2831",
+              "geoLevelname": "Pratteln",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 32.843137255,
+                "jaStimmenAbsolut": 737,
+                "neinStimmenAbsolut": 1507,
+                "stimmbeteiligungInProzent": 29.706856372,
+                "eingelegteStimmzettel": 2422,
+                "anzahlStimmberechtigte": 8153,
+                "gueltigeStimmen": 2274
+              }
+            }
+          ]
+        },
+        {
+          "vorlagenId": 603134,
+          "reihenfolgeAnzeige": 2,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe: Gegenvorschlag"
+            },
+            {
+              "langKey": "fr",
+              "text": " "
+            },
+            {
+              "langKey": "it",
+              "text": " "
+            },
+            {
+              "langKey": "rm",
+              "text": " "
+            },
+            {
+              "langKey": "en",
+              "text": " "
+            }
+          ],
+          "vorlageBeendet": true,
+          "vorlageAngenommen": false,
+          "vorlagenArtId": 0,
+          "hauptvorlagenId": 603131,
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 43.873998259,
+            "jaStimmenAbsolut": 29235,
+            "neinStimmenAbsolut": 37399,
+            "stimmbeteiligungInProzent": 37.857139166,
+            "eingelegteStimmzettel": 73260,
+            "anzahlStimmberechtigte": 193517,
+            "gueltigeStimmen": 68479
+          },
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": "2761",
+              "geoLevelname": "Aesch (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 43.235955056,
+                "jaStimmenAbsolut": 962,
+                "neinStimmenAbsolut": 1263,
+                "stimmbeteiligungInProzent": 34.021646255,
+                "eingelegteStimmzettel": 2389,
+                "anzahlStimmberechtigte": 7022,
+                "gueltigeStimmen": 2256
+              }
+            },
+            {
+              "geoLevelnummer": "2762",
+              "geoLevelname": "Allschwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 44.947245018,
+                "jaStimmenAbsolut": 1917,
+                "neinStimmenAbsolut": 2348,
+                "stimmbeteiligungInProzent": 36.724359459,
+                "eingelegteStimmzettel": 4859,
+                "anzahlStimmberechtigte": 13231,
+                "gueltigeStimmen": 4408
+              }
+            },
+            {
+              "geoLevelnummer": "2763",
+              "geoLevelname": "Arlesheim",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 47.677886664,
+                "jaStimmenAbsolut": 1119,
+                "neinStimmenAbsolut": 1228,
+                "stimmbeteiligungInProzent": 41.26984127,
+                "eingelegteStimmzettel": 2626,
+                "anzahlStimmberechtigte": 6363,
+                "gueltigeStimmen": 2441
+              }
+            },
+            {
+              "geoLevelnummer": "2765",
+              "geoLevelname": "Binningen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 48.740359897,
+                "jaStimmenAbsolut": 1896,
+                "neinStimmenAbsolut": 1994,
+                "stimmbeteiligungInProzent": 43.664122137,
+                "eingelegteStimmzettel": 4290,
+                "anzahlStimmberechtigte": 9825,
+                "gueltigeStimmen": 3983
+              }
+            },
+            {
+              "geoLevelnummer": "2766",
+              "geoLevelname": "Birsfelden",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 46.220036878,
+                "jaStimmenAbsolut": 752,
+                "neinStimmenAbsolut": 875,
+                "stimmbeteiligungInProzent": 31.425685911,
+                "eingelegteStimmzettel": 1867,
+                "anzahlStimmberechtigte": 5941,
+                "gueltigeStimmen": 1687
+              }
+            },
+            {
+              "geoLevelnummer": "2767",
+              "geoLevelname": "Bottmingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 49.163518618,
+                "jaStimmenAbsolut": 911,
+                "neinStimmenAbsolut": 942,
+                "stimmbeteiligungInProzent": 46.960942917,
+                "eingelegteStimmzettel": 2032,
+                "anzahlStimmberechtigte": 4327,
+                "gueltigeStimmen": 1911
+              }
+            },
+            {
+              "geoLevelnummer": "2768",
+              "geoLevelname": "Ettingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 42.591213701,
+                "jaStimmenAbsolut": 572,
+                "neinStimmenAbsolut": 771,
+                "stimmbeteiligungInProzent": 39.281028601,
+                "eingelegteStimmzettel": 1497,
+                "anzahlStimmberechtigte": 3811,
+                "gueltigeStimmen": 1383
+              }
+            },
+            {
+              "geoLevelnummer": "2769",
+              "geoLevelname": "Münchenstein",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 40.563821457,
+                "jaStimmenAbsolut": 1036,
+                "neinStimmenAbsolut": 1518,
+                "stimmbeteiligungInProzent": 35.856159938,
+                "eingelegteStimmzettel": 2762,
+                "anzahlStimmberechtigte": 7703,
+                "gueltigeStimmen": 2617
+              }
+            },
+            {
+              "geoLevelnummer": "2770",
+              "geoLevelname": "Muttenz",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 47,
+                "jaStimmenAbsolut": 1833,
+                "neinStimmenAbsolut": 2067,
+                "stimmbeteiligungInProzent": 35.860979463,
+                "eingelegteStimmzettel": 4313,
+                "anzahlStimmberechtigte": 12027,
+                "gueltigeStimmen": 4001
+              }
+            },
+            {
+              "geoLevelnummer": "2771",
+              "geoLevelname": "Oberwil (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 47.186609687,
+                "jaStimmenAbsolut": 1325,
+                "neinStimmenAbsolut": 1483,
+                "stimmbeteiligungInProzent": 40.782422294,
+                "eingelegteStimmzettel": 3044,
+                "anzahlStimmberechtigte": 7464,
+                "gueltigeStimmen": 2877
+              }
+            },
+            {
+              "geoLevelnummer": "2772",
+              "geoLevelname": "Pfeffingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 42.937062937,
+                "jaStimmenAbsolut": 307,
+                "neinStimmenAbsolut": 408,
+                "stimmbeteiligungInProzent": 44.122756225,
+                "eingelegteStimmzettel": 762,
+                "anzahlStimmberechtigte": 1727,
+                "gueltigeStimmen": 729
+              }
+            },
+            {
+              "geoLevelnummer": "2773",
+              "geoLevelname": "Reinach (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 45.562944279,
+                "jaStimmenAbsolut": 1987,
+                "neinStimmenAbsolut": 2374,
+                "stimmbeteiligungInProzent": 35.575927843,
+                "eingelegteStimmzettel": 4812,
+                "anzahlStimmberechtigte": 13526,
+                "gueltigeStimmen": 4477
+              }
+            },
+            {
+              "geoLevelnummer": "2774",
+              "geoLevelname": "Schönenbuch",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 51.739130435,
+                "jaStimmenAbsolut": 238,
+                "neinStimmenAbsolut": 222,
+                "stimmbeteiligungInProzent": 47.502270663,
+                "eingelegteStimmzettel": 523,
+                "anzahlStimmberechtigte": 1101,
+                "gueltigeStimmen": 476
+              }
+            },
+            {
+              "geoLevelnummer": "2775",
+              "geoLevelname": "Therwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 45.541783287,
+                "jaStimmenAbsolut": 1139,
+                "neinStimmenAbsolut": 1362,
+                "stimmbeteiligungInProzent": 38.615560641,
+                "eingelegteStimmzettel": 2700,
+                "anzahlStimmberechtigte": 6992,
+                "gueltigeStimmen": 2562
+              }
+            },
+            {
+              "geoLevelnummer": "2785",
+              "geoLevelname": "Duggingen",
+              "geoLevelParentnummer": "1302",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 43.665768194,
+                "jaStimmenAbsolut": 162,
+                "neinStimmenAbsolut": 209,
+                "stimmbeteiligungInProzent": 38.05476865,
+                "eingelegteStimmzettel": 403,
+                "anzahlStimmberechtigte": 1059,
+                "gueltigeStimmen": 381
+              }
+            },
+            {
+              "geoLevelnummer": "2822",
+              "geoLevelname": "Augst",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 44.705882353,
+                "jaStimmenAbsolut": 114,
+                "neinStimmenAbsolut": 141,
+                "stimmbeteiligungInProzent": 38.472032742,
+                "eingelegteStimmzettel": 282,
+                "anzahlStimmberechtigte": 733,
+                "gueltigeStimmen": 258
+              }
+            },
+            {
+              "geoLevelnummer": "2824",
+              "geoLevelname": "Frenkendorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 39.419475655,
+                "jaStimmenAbsolut": 421,
+                "neinStimmenAbsolut": 647,
+                "stimmbeteiligungInProzent": 33.474456675,
+                "eingelegteStimmzettel": 1186,
+                "anzahlStimmberechtigte": 3543,
+                "gueltigeStimmen": 1099
+              }
+            },
+            {
+              "geoLevelnummer": "2825",
+              "geoLevelname": "Füllinsdorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 44.700944386,
+                "jaStimmenAbsolut": 426,
+                "neinStimmenAbsolut": 527,
+                "stimmbeteiligungInProzent": 38.790560472,
+                "eingelegteStimmzettel": 1052,
+                "anzahlStimmberechtigte": 2712,
+                "gueltigeStimmen": 985
+              }
+            },
+            {
+              "geoLevelnummer": "2831",
+              "geoLevelname": "Pratteln",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.397830018,
+                "jaStimmenAbsolut": 783,
+                "neinStimmenAbsolut": 1429,
+                "stimmbeteiligungInProzent": 29.706856372,
+                "eingelegteStimmzettel": 2422,
+                "anzahlStimmberechtigte": 8153,
+                "gueltigeStimmen": 2274
+              }
+            }
+          ]
+        },
+        {
+          "vorlagenId": 603137,
+          "reihenfolgeAnzeige": 3,
+          "vorlagenTitel": [
+            {
+              "langKey": "de",
+              "text": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe: Stichfrage"
+            },
+            {
+              "langKey": "fr",
+              "text": " "
+            },
+            {
+              "langKey": "it",
+              "text": " "
+            },
+            {
+              "langKey": "rm",
+              "text": " "
+            },
+            {
+              "langKey": "en",
+              "text": " "
+            }
+          ],
+          "vorlageBeendet": true,
+          "vorlageAngenommen": false,
+          "vorlagenArtId": 0,
+          "hauptvorlagenId": 603131,
+          "resultat": {
+            "gebietAusgezaehlt": true,
+            "jaStimmenInProzent": 36.349668705,
+            "jaStimmenAbsolut": 22712,
+            "neinStimmenAbsolut": 39770,
+            "stimmbeteiligungInProzent": 37.857139166,
+            "eingelegteStimmzettel": 73260,
+            "anzahlStimmberechtigte": 193517,
+            "gueltigeStimmen": 68479
+          },
+          "bezirke": [],
+          "gemeinden": [
+            {
+              "geoLevelnummer": "2761",
+              "geoLevelname": "Aesch (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 37.298878596,
+                "jaStimmenAbsolut": 765,
+                "neinStimmenAbsolut": 1286,
+                "stimmbeteiligungInProzent": 34.021646255,
+                "eingelegteStimmzettel": 2389,
+                "anzahlStimmberechtigte": 7022,
+                "gueltigeStimmen": 2256
+              }
+            },
+            {
+              "geoLevelnummer": "2762",
+              "geoLevelname": "Allschwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 33.048719237,
+                "jaStimmenAbsolut": 1316,
+                "neinStimmenAbsolut": 2666,
+                "stimmbeteiligungInProzent": 36.724359459,
+                "eingelegteStimmzettel": 4859,
+                "anzahlStimmberechtigte": 13231,
+                "gueltigeStimmen": 4408
+              }
+            },
+            {
+              "geoLevelnummer": "2763",
+              "geoLevelname": "Arlesheim",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.797853309,
+                "jaStimmenAbsolut": 711,
+                "neinStimmenAbsolut": 1525,
+                "stimmbeteiligungInProzent": 41.26984127,
+                "eingelegteStimmzettel": 2626,
+                "anzahlStimmberechtigte": 6363,
+                "gueltigeStimmen": 2441
+              }
+            },
+            {
+              "geoLevelnummer": "2765",
+              "geoLevelname": "Binningen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 30.508014127,
+                "jaStimmenAbsolut": 1123,
+                "neinStimmenAbsolut": 2558,
+                "stimmbeteiligungInProzent": 43.664122137,
+                "eingelegteStimmzettel": 4290,
+                "anzahlStimmberechtigte": 9825,
+                "gueltigeStimmen": 3983
+              }
+            },
+            {
+              "geoLevelnummer": "2766",
+              "geoLevelname": "Birsfelden",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 31.896551724,
+                "jaStimmenAbsolut": 481,
+                "neinStimmenAbsolut": 1027,
+                "stimmbeteiligungInProzent": 31.425685911,
+                "eingelegteStimmzettel": 1867,
+                "anzahlStimmberechtigte": 5941,
+                "gueltigeStimmen": 1687
+              }
+            },
+            {
+              "geoLevelnummer": "2767",
+              "geoLevelname": "Bottmingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 33.731513083,
+                "jaStimmenAbsolut": 593,
+                "neinStimmenAbsolut": 1165,
+                "stimmbeteiligungInProzent": 46.960942917,
+                "eingelegteStimmzettel": 2032,
+                "anzahlStimmberechtigte": 4327,
+                "gueltigeStimmen": 1911
+              }
+            },
+            {
+              "geoLevelnummer": "2768",
+              "geoLevelname": "Ettingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 40.177133655,
+                "jaStimmenAbsolut": 499,
+                "neinStimmenAbsolut": 743,
+                "stimmbeteiligungInProzent": 39.281028601,
+                "eingelegteStimmzettel": 1497,
+                "anzahlStimmberechtigte": 3811,
+                "gueltigeStimmen": 1383
+              }
+            },
+            {
+              "geoLevelnummer": "2769",
+              "geoLevelname": "Münchenstein",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 34.663234663,
+                "jaStimmenAbsolut": 808,
+                "neinStimmenAbsolut": 1523,
+                "stimmbeteiligungInProzent": 35.856159938,
+                "eingelegteStimmzettel": 2762,
+                "anzahlStimmberechtigte": 7703,
+                "gueltigeStimmen": 2617
+              }
+            },
+            {
+              "geoLevelnummer": "2770",
+              "geoLevelname": "Muttenz",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.842391304,
+                "jaStimmenAbsolut": 1319,
+                "neinStimmenAbsolut": 2361,
+                "stimmbeteiligungInProzent": 35.860979463,
+                "eingelegteStimmzettel": 4313,
+                "anzahlStimmberechtigte": 12027,
+                "gueltigeStimmen": 4001
+              }
+            },
+            {
+              "geoLevelnummer": "2771",
+              "geoLevelname": "Oberwil (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 34.252265861,
+                "jaStimmenAbsolut": 907,
+                "neinStimmenAbsolut": 1741,
+                "stimmbeteiligungInProzent": 40.782422294,
+                "eingelegteStimmzettel": 3044,
+                "anzahlStimmberechtigte": 7464,
+                "gueltigeStimmen": 2877
+              }
+            },
+            {
+              "geoLevelnummer": "2772",
+              "geoLevelname": "Pfeffingen",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 41.495601173,
+                "jaStimmenAbsolut": 283,
+                "neinStimmenAbsolut": 399,
+                "stimmbeteiligungInProzent": 44.122756225,
+                "eingelegteStimmzettel": 762,
+                "anzahlStimmberechtigte": 1727,
+                "gueltigeStimmen": 729
+              }
+            },
+            {
+              "geoLevelnummer": "2773",
+              "geoLevelname": "Reinach (BL)",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.981192774,
+                "jaStimmenAbsolut": 1454,
+                "neinStimmenAbsolut": 2587,
+                "stimmbeteiligungInProzent": 35.575927843,
+                "eingelegteStimmzettel": 4812,
+                "anzahlStimmberechtigte": 13526,
+                "gueltigeStimmen": 4477
+              }
+            },
+            {
+              "geoLevelnummer": "2774",
+              "geoLevelname": "Schönenbuch",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.730337079,
+                "jaStimmenAbsolut": 159,
+                "neinStimmenAbsolut": 286,
+                "stimmbeteiligungInProzent": 47.502270663,
+                "eingelegteStimmzettel": 523,
+                "anzahlStimmberechtigte": 1101,
+                "gueltigeStimmen": 476
+              }
+            },
+            {
+              "geoLevelnummer": "2775",
+              "geoLevelname": "Therwil",
+              "geoLevelParentnummer": "1301",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 34.016218523,
+                "jaStimmenAbsolut": 797,
+                "neinStimmenAbsolut": 1546,
+                "stimmbeteiligungInProzent": 38.615560641,
+                "eingelegteStimmzettel": 2700,
+                "anzahlStimmberechtigte": 6992,
+                "gueltigeStimmen": 2562
+              }
+            },
+            {
+              "geoLevelnummer": "2785",
+              "geoLevelname": "Duggingen",
+              "geoLevelParentnummer": "1302",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 41.297935103,
+                "jaStimmenAbsolut": 140,
+                "neinStimmenAbsolut": 199,
+                "stimmbeteiligungInProzent": 38.05476865,
+                "eingelegteStimmzettel": 403,
+                "anzahlStimmberechtigte": 1059,
+                "gueltigeStimmen": 381
+              }
+            },
+            {
+              "geoLevelnummer": "2822",
+              "geoLevelname": "Augst",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 34.309623431,
+                "jaStimmenAbsolut": 82,
+                "neinStimmenAbsolut": 157,
+                "stimmbeteiligungInProzent": 38.472032742,
+                "eingelegteStimmzettel": 282,
+                "anzahlStimmberechtigte": 733,
+                "gueltigeStimmen": 258
+              }
+            },
+            {
+              "geoLevelnummer": "2824",
+              "geoLevelname": "Frenkendorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 34.657398213,
+                "jaStimmenAbsolut": 349,
+                "neinStimmenAbsolut": 658,
+                "stimmbeteiligungInProzent": 33.474456675,
+                "eingelegteStimmzettel": 1186,
+                "anzahlStimmberechtigte": 3543,
+                "gueltigeStimmen": 1099
+              }
+            },
+            {
+              "geoLevelnummer": "2825",
+              "geoLevelname": "Füllinsdorf",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 38.068812431,
+                "jaStimmenAbsolut": 343,
+                "neinStimmenAbsolut": 558,
+                "stimmbeteiligungInProzent": 38.790560472,
+                "eingelegteStimmzettel": 1052,
+                "anzahlStimmberechtigte": 2712,
+                "gueltigeStimmen": 985
+              }
+            },
+            {
+              "geoLevelnummer": "2831",
+              "geoLevelname": "Pratteln",
+              "geoLevelParentnummer": "1303",
+              "resultat": {
+                "gebietAusgezaehlt": true,
+                "jaStimmenInProzent": 35.078534031,
+                "jaStimmenAbsolut": 737,
+                "neinStimmenAbsolut": 1364,
+                "stimmbeteiligungInProzent": 29.706856372,
+                "eingelegteStimmzettel": 2422,
+                "anzahlStimmberechtigte": 8153,
+                "gueltigeStimmen": 2274
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

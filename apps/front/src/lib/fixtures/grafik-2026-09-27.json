@@ -1,0 +1,1644 @@
+{
+  "format": "redaktion-abstimmungsgrafik/1",
+  "tag": "2026-09-27",
+  "erstellt": "2026-11-30T09:00:00.000Z",
+  "medium": "unbenannt",
+  "quellen": {
+    "bund": {
+      "zustand": "gelesen",
+      "stand": "2026-10-01T09:10:20"
+    },
+    "kanton": {
+      "zustand": "gelesen",
+      "stand": "2026-10-01T09:10:20"
+    },
+    "kommunal": {
+      "zustand": "gelesen",
+      "stand": "2026-10-01T14:25:14"
+    }
+  },
+  "fertig": true,
+  "kantone": [
+    {
+      "kuerzel": "BL",
+      "name": "Basel-Landschaft"
+    },
+    {
+      "kuerzel": "BS",
+      "name": "Basel-Stadt"
+    },
+    {
+      "kuerzel": "SO",
+      "name": "Solothurn"
+    }
+  ],
+  "gemeinden": [
+    {
+      "bfs": "2761",
+      "name": "Aesch",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "aesch"
+    },
+    {
+      "bfs": "2762",
+      "name": "Allschwil",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "allschwil"
+    },
+    {
+      "bfs": "2763",
+      "name": "Arlesheim",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "arlesheim"
+    },
+    {
+      "bfs": "2765",
+      "name": "Binningen",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "binningen"
+    },
+    {
+      "bfs": "2767",
+      "name": "Bottmingen",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "bottmingen"
+    },
+    {
+      "bfs": "2473",
+      "name": "Dornach",
+      "kanton": "SO",
+      "bespielt": true,
+      "slug": "dornach"
+    },
+    {
+      "bfs": "2769",
+      "name": "Münchenstein",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "muenchenstein"
+    },
+    {
+      "bfs": "2770",
+      "name": "Muttenz",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "muttenz"
+    },
+    {
+      "bfs": "2831",
+      "name": "Pratteln",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "pratteln"
+    },
+    {
+      "bfs": "2773",
+      "name": "Reinach",
+      "kanton": "BL",
+      "bespielt": true,
+      "slug": "reinach"
+    },
+    {
+      "bfs": "2703",
+      "name": "Riehen",
+      "kanton": "BS",
+      "bespielt": true,
+      "slug": "riehen"
+    },
+    {
+      "bfs": "2701",
+      "name": "Basel",
+      "kanton": "BS",
+      "bespielt": false,
+      "slug": null
+    },
+    {
+      "bfs": "2702",
+      "name": "Bettingen",
+      "kanton": "BS",
+      "bespielt": false,
+      "slug": null
+    },
+    {
+      "bfs": "2766",
+      "name": "Birsfelden",
+      "kanton": "BL",
+      "bespielt": false,
+      "slug": null
+    },
+    {
+      "bfs": "2768",
+      "name": "Ettingen",
+      "kanton": "BL",
+      "bespielt": false,
+      "slug": null
+    },
+    {
+      "bfs": "2771",
+      "name": "Oberwil",
+      "kanton": "BL",
+      "bespielt": false,
+      "slug": null
+    },
+    {
+      "bfs": "2775",
+      "name": "Therwil",
+      "kanton": "BL",
+      "bespielt": false,
+      "slug": null
+    }
+  ],
+  "vorlagen": [
+    {
+      "id": "bund-6880",
+      "ebene": "bund",
+      "kanton": null,
+      "bfs": null,
+      "titel": "Volksinitiative «Wahrung der schweizerischen Neutralität (Neutralitätsinitiative)»",
+      "form": "vorlage",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": {
+        "ja": 0,
+        "nein": 23
+      },
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "schweiz",
+          "schluessel": "CH",
+          "name": "Schweiz",
+          "ausgezaehlt": true,
+          "jaProzent": 29.8,
+          "ja": 789082,
+          "nein": 1854861,
+          "beteiligung": 47.1
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "BL",
+          "name": "Basel-Landschaft",
+          "ausgezaehlt": true,
+          "jaProzent": 26.1,
+          "ja": 21470,
+          "nein": 60942,
+          "beteiligung": 43.5
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "BS",
+          "name": "Basel-Stadt",
+          "ausgezaehlt": true,
+          "jaProzent": 20.1,
+          "ja": 11390,
+          "nein": 45312,
+          "beteiligung": 49.7
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "SO",
+          "name": "Solothurn",
+          "ausgezaehlt": true,
+          "jaProzent": 27.5,
+          "ja": 22597,
+          "nein": 59636,
+          "beteiligung": 44.8
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2761",
+          "name": "Aesch",
+          "ausgezaehlt": true,
+          "jaProzent": 26.9,
+          "ja": 744,
+          "nein": 2023,
+          "beteiligung": 40.1
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2762",
+          "name": "Allschwil",
+          "ausgezaehlt": true,
+          "jaProzent": 21.7,
+          "ja": 1172,
+          "nein": 4233,
+          "beteiligung": 42.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2763",
+          "name": "Arlesheim",
+          "ausgezaehlt": true,
+          "jaProzent": 21.8,
+          "ja": 661,
+          "nein": 2374,
+          "beteiligung": 49.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2765",
+          "name": "Binningen",
+          "ausgezaehlt": true,
+          "jaProzent": 20.7,
+          "ja": 987,
+          "nein": 3792,
+          "beteiligung": 49.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2767",
+          "name": "Bottmingen",
+          "ausgezaehlt": true,
+          "jaProzent": 25.2,
+          "ja": 589,
+          "nein": 1745,
+          "beteiligung": 55.1
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2473",
+          "name": "Dornach",
+          "ausgezaehlt": true,
+          "jaProzent": 30.1,
+          "ja": 650,
+          "nein": 1507,
+          "beteiligung": 51.1
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2769",
+          "name": "Münchenstein",
+          "ausgezaehlt": true,
+          "jaProzent": 21.4,
+          "ja": 672,
+          "nein": 2470,
+          "beteiligung": 41.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2770",
+          "name": "Muttenz",
+          "ausgezaehlt": true,
+          "jaProzent": 24.7,
+          "ja": 1211,
+          "nein": 3698,
+          "beteiligung": 41.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2831",
+          "name": "Pratteln",
+          "ausgezaehlt": true,
+          "jaProzent": 26.2,
+          "ja": 688,
+          "nein": 1939,
+          "beteiligung": 33.2
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2773",
+          "name": "Reinach",
+          "ausgezaehlt": true,
+          "jaProzent": 23.4,
+          "ja": 1276,
+          "nein": 4185,
+          "beteiligung": 41.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2703",
+          "name": "Riehen",
+          "ausgezaehlt": true,
+          "jaProzent": 22.6,
+          "ja": 1714,
+          "nein": 5865,
+          "beteiligung": 58
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2701",
+          "name": "Basel",
+          "ausgezaehlt": true,
+          "jaProzent": 19.4,
+          "ja": 8979,
+          "nein": 37392,
+          "beteiligung": 51.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2702",
+          "name": "Bettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 26.1,
+          "ja": 121,
+          "nein": 342,
+          "beteiligung": 60.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2766",
+          "name": "Birsfelden",
+          "ausgezaehlt": true,
+          "jaProzent": 24.9,
+          "ja": 520,
+          "nein": 1571,
+          "beteiligung": 36.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2768",
+          "name": "Ettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 25.8,
+          "ja": 440,
+          "nein": 1263,
+          "beteiligung": 46.1
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2771",
+          "name": "Oberwil",
+          "ausgezaehlt": true,
+          "jaProzent": 21.4,
+          "ja": 738,
+          "nein": 2706,
+          "beteiligung": 47
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2775",
+          "name": "Therwil",
+          "ausgezaehlt": true,
+          "jaProzent": 23.1,
+          "ja": 718,
+          "nein": 2392,
+          "beteiligung": 45.3
+        }
+      ]
+    },
+    {
+      "id": "bund-6890",
+      "ebene": "bund",
+      "kanton": null,
+      "bfs": null,
+      "titel": "Volksinitiative «Für eine sichere Ernährung – durch Stärkung einer nachhaltigen inländischen Produktion, mehr pflanzliche Lebensmittel und sauberes Trinkwasser (Ernährungsinitiative)»",
+      "form": "vorlage",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": {
+        "ja": 0,
+        "nein": 23
+      },
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "schweiz",
+          "schluessel": "CH",
+          "name": "Schweiz",
+          "ausgezaehlt": true,
+          "jaProzent": 27.5,
+          "ja": 722943,
+          "nein": 1908512,
+          "beteiligung": 47
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "BL",
+          "name": "Basel-Landschaft",
+          "ausgezaehlt": true,
+          "jaProzent": 26.5,
+          "ja": 21728,
+          "nein": 60249,
+          "beteiligung": 43.3
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "BS",
+          "name": "Basel-Stadt",
+          "ausgezaehlt": true,
+          "jaProzent": 36.8,
+          "ja": 20652,
+          "nein": 35411,
+          "beteiligung": 49.7
+        },
+        {
+          "gebiet": "kanton",
+          "schluessel": "SO",
+          "name": "Solothurn",
+          "ausgezaehlt": true,
+          "jaProzent": 25.8,
+          "ja": 21122,
+          "nein": 60849,
+          "beteiligung": 44.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2761",
+          "name": "Aesch",
+          "ausgezaehlt": true,
+          "jaProzent": 23.2,
+          "ja": 642,
+          "nein": 2125,
+          "beteiligung": 40
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2762",
+          "name": "Allschwil",
+          "ausgezaehlt": true,
+          "jaProzent": 28.2,
+          "ja": 1448,
+          "nein": 3681,
+          "beteiligung": 40.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2763",
+          "name": "Arlesheim",
+          "ausgezaehlt": true,
+          "jaProzent": 35,
+          "ja": 1054,
+          "nein": 1959,
+          "beteiligung": 49.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2765",
+          "name": "Binningen",
+          "ausgezaehlt": true,
+          "jaProzent": 27.4,
+          "ja": 1300,
+          "nein": 3441,
+          "beteiligung": 49.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2767",
+          "name": "Bottmingen",
+          "ausgezaehlt": true,
+          "jaProzent": 24.5,
+          "ja": 557,
+          "nein": 1715,
+          "beteiligung": 53.8
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2473",
+          "name": "Dornach",
+          "ausgezaehlt": true,
+          "jaProzent": 36,
+          "ja": 770,
+          "nein": 1370,
+          "beteiligung": 51
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2769",
+          "name": "Münchenstein",
+          "ausgezaehlt": true,
+          "jaProzent": 29.9,
+          "ja": 932,
+          "nein": 2181,
+          "beteiligung": 41.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2770",
+          "name": "Muttenz",
+          "ausgezaehlt": true,
+          "jaProzent": 26.5,
+          "ja": 1298,
+          "nein": 3599,
+          "beteiligung": 41.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2831",
+          "name": "Pratteln",
+          "ausgezaehlt": true,
+          "jaProzent": 27.5,
+          "ja": 722,
+          "nein": 1906,
+          "beteiligung": 33.2
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2773",
+          "name": "Reinach",
+          "ausgezaehlt": true,
+          "jaProzent": 23.7,
+          "ja": 1282,
+          "nein": 4138,
+          "beteiligung": 41.2
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2703",
+          "name": "Riehen",
+          "ausgezaehlt": true,
+          "jaProzent": 27.4,
+          "ja": 2062,
+          "nein": 5474,
+          "beteiligung": 58
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2701",
+          "name": "Basel",
+          "ausgezaehlt": true,
+          "jaProzent": 38.5,
+          "ja": 17611,
+          "nein": 28184,
+          "beteiligung": 51.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2702",
+          "name": "Bettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 22.6,
+          "ja": 105,
+          "nein": 360,
+          "beteiligung": 60.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2766",
+          "name": "Birsfelden",
+          "ausgezaehlt": true,
+          "jaProzent": 32.7,
+          "ja": 674,
+          "nein": 1389,
+          "beteiligung": 36.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2768",
+          "name": "Ettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 25.4,
+          "ja": 435,
+          "nein": 1275,
+          "beteiligung": 46.1
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2771",
+          "name": "Oberwil",
+          "ausgezaehlt": true,
+          "jaProzent": 24.9,
+          "ja": 853,
+          "nein": 2577,
+          "beteiligung": 46.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2775",
+          "name": "Therwil",
+          "ausgezaehlt": true,
+          "jaProzent": 24.1,
+          "ja": 745,
+          "nein": 2347,
+          "beteiligung": 45.1
+        }
+      ]
+    },
+    {
+      "id": "kanton-BL-603131",
+      "ebene": "kanton",
+      "kanton": "BL",
+      "bfs": null,
+      "titel": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe",
+      "form": "initiative_mit_gegenentwurf",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": null,
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "kanton",
+          "schluessel": "BL",
+          "name": "Basel-Landschaft",
+          "ausgezaehlt": true,
+          "jaProzent": 31.7,
+          "ja": 21420,
+          "nein": 46048,
+          "beteiligung": 37.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2761",
+          "name": "Aesch",
+          "ausgezaehlt": true,
+          "jaProzent": 29.4,
+          "ja": 654,
+          "nein": 1574,
+          "beteiligung": 34
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2762",
+          "name": "Allschwil",
+          "ausgezaehlt": true,
+          "jaProzent": 28.2,
+          "ja": 1220,
+          "nein": 3112,
+          "beteiligung": 36.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2763",
+          "name": "Arlesheim",
+          "ausgezaehlt": true,
+          "jaProzent": 28.8,
+          "ja": 688,
+          "nein": 1705,
+          "beteiligung": 41.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2765",
+          "name": "Binningen",
+          "ausgezaehlt": true,
+          "jaProzent": 28.8,
+          "ja": 1126,
+          "nein": 2789,
+          "beteiligung": 43.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2767",
+          "name": "Bottmingen",
+          "ausgezaehlt": true,
+          "jaProzent": 31.9,
+          "ja": 602,
+          "nein": 1283,
+          "beteiligung": 47
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2769",
+          "name": "Münchenstein",
+          "ausgezaehlt": true,
+          "jaProzent": 30.2,
+          "ja": 781,
+          "nein": 1802,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2770",
+          "name": "Muttenz",
+          "ausgezaehlt": true,
+          "jaProzent": 32.5,
+          "ja": 1279,
+          "nein": 2662,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2831",
+          "name": "Pratteln",
+          "ausgezaehlt": true,
+          "jaProzent": 32.8,
+          "ja": 737,
+          "nein": 1507,
+          "beteiligung": 29.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2773",
+          "name": "Reinach",
+          "ausgezaehlt": true,
+          "jaProzent": 31.2,
+          "ja": 1374,
+          "nein": 3036,
+          "beteiligung": 35.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2766",
+          "name": "Birsfelden",
+          "ausgezaehlt": true,
+          "jaProzent": 25.2,
+          "ja": 417,
+          "nein": 1236,
+          "beteiligung": 31.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2768",
+          "name": "Ettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 35.7,
+          "ja": 485,
+          "nein": 873,
+          "beteiligung": 39.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2771",
+          "name": "Oberwil",
+          "ausgezaehlt": true,
+          "jaProzent": 31.6,
+          "ja": 895,
+          "nein": 1939,
+          "beteiligung": 40.8
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2775",
+          "name": "Therwil",
+          "ausgezaehlt": true,
+          "jaProzent": 30.9,
+          "ja": 779,
+          "nein": 1743,
+          "beteiligung": 38.6
+        }
+      ]
+    },
+    {
+      "id": "kanton-BL-603134",
+      "ebene": "kanton",
+      "kanton": "BL",
+      "bfs": null,
+      "titel": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe: Gegenvorschlag",
+      "form": "gegenentwurf",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": null,
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "kanton",
+          "schluessel": "BL",
+          "name": "Basel-Landschaft",
+          "ausgezaehlt": true,
+          "jaProzent": 43.9,
+          "ja": 29235,
+          "nein": 37399,
+          "beteiligung": 37.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2761",
+          "name": "Aesch",
+          "ausgezaehlt": true,
+          "jaProzent": 43.2,
+          "ja": 962,
+          "nein": 1263,
+          "beteiligung": 34
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2762",
+          "name": "Allschwil",
+          "ausgezaehlt": true,
+          "jaProzent": 44.9,
+          "ja": 1917,
+          "nein": 2348,
+          "beteiligung": 36.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2763",
+          "name": "Arlesheim",
+          "ausgezaehlt": true,
+          "jaProzent": 47.7,
+          "ja": 1119,
+          "nein": 1228,
+          "beteiligung": 41.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2765",
+          "name": "Binningen",
+          "ausgezaehlt": true,
+          "jaProzent": 48.7,
+          "ja": 1896,
+          "nein": 1994,
+          "beteiligung": 43.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2767",
+          "name": "Bottmingen",
+          "ausgezaehlt": true,
+          "jaProzent": 49.2,
+          "ja": 911,
+          "nein": 942,
+          "beteiligung": 47
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2769",
+          "name": "Münchenstein",
+          "ausgezaehlt": true,
+          "jaProzent": 40.6,
+          "ja": 1036,
+          "nein": 1518,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2770",
+          "name": "Muttenz",
+          "ausgezaehlt": true,
+          "jaProzent": 47,
+          "ja": 1833,
+          "nein": 2067,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2831",
+          "name": "Pratteln",
+          "ausgezaehlt": true,
+          "jaProzent": 35.4,
+          "ja": 783,
+          "nein": 1429,
+          "beteiligung": 29.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2773",
+          "name": "Reinach",
+          "ausgezaehlt": true,
+          "jaProzent": 45.6,
+          "ja": 1987,
+          "nein": 2374,
+          "beteiligung": 35.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2766",
+          "name": "Birsfelden",
+          "ausgezaehlt": true,
+          "jaProzent": 46.2,
+          "ja": 752,
+          "nein": 875,
+          "beteiligung": 31.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2768",
+          "name": "Ettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 42.6,
+          "ja": 572,
+          "nein": 771,
+          "beteiligung": 39.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2771",
+          "name": "Oberwil",
+          "ausgezaehlt": true,
+          "jaProzent": 47.2,
+          "ja": 1325,
+          "nein": 1483,
+          "beteiligung": 40.8
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2775",
+          "name": "Therwil",
+          "ausgezaehlt": true,
+          "jaProzent": 45.5,
+          "ja": 1139,
+          "nein": 1362,
+          "beteiligung": 38.6
+        }
+      ]
+    },
+    {
+      "id": "kanton-BL-603137",
+      "ebene": "kanton",
+      "kanton": "BL",
+      "bfs": null,
+      "titel": "Gesetzesinitiative Fairer Kompromiss bei der Mehrwertabgabe: Stichfrage",
+      "form": "stichfrage",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": null,
+      "stichfrage": {
+        "gilt": false,
+        "grund": "beide_abgelehnt"
+      },
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "kanton",
+          "schluessel": "BL",
+          "name": "Basel-Landschaft",
+          "ausgezaehlt": true,
+          "jaProzent": 36.3,
+          "ja": 22712,
+          "nein": 39770,
+          "beteiligung": 37.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2761",
+          "name": "Aesch",
+          "ausgezaehlt": true,
+          "jaProzent": 37.3,
+          "ja": 765,
+          "nein": 1286,
+          "beteiligung": 34
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2762",
+          "name": "Allschwil",
+          "ausgezaehlt": true,
+          "jaProzent": 33,
+          "ja": 1316,
+          "nein": 2666,
+          "beteiligung": 36.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2763",
+          "name": "Arlesheim",
+          "ausgezaehlt": true,
+          "jaProzent": 31.8,
+          "ja": 711,
+          "nein": 1525,
+          "beteiligung": 41.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2765",
+          "name": "Binningen",
+          "ausgezaehlt": true,
+          "jaProzent": 30.5,
+          "ja": 1123,
+          "nein": 2558,
+          "beteiligung": 43.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2767",
+          "name": "Bottmingen",
+          "ausgezaehlt": true,
+          "jaProzent": 33.7,
+          "ja": 593,
+          "nein": 1165,
+          "beteiligung": 47
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2769",
+          "name": "Münchenstein",
+          "ausgezaehlt": true,
+          "jaProzent": 34.7,
+          "ja": 808,
+          "nein": 1523,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2770",
+          "name": "Muttenz",
+          "ausgezaehlt": true,
+          "jaProzent": 35.8,
+          "ja": 1319,
+          "nein": 2361,
+          "beteiligung": 35.9
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2831",
+          "name": "Pratteln",
+          "ausgezaehlt": true,
+          "jaProzent": 35.1,
+          "ja": 737,
+          "nein": 1364,
+          "beteiligung": 29.7
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2773",
+          "name": "Reinach",
+          "ausgezaehlt": true,
+          "jaProzent": 36,
+          "ja": 1454,
+          "nein": 2587,
+          "beteiligung": 35.6
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2766",
+          "name": "Birsfelden",
+          "ausgezaehlt": true,
+          "jaProzent": 31.9,
+          "ja": 481,
+          "nein": 1027,
+          "beteiligung": 31.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2768",
+          "name": "Ettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 40.2,
+          "ja": 499,
+          "nein": 743,
+          "beteiligung": 39.3
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2771",
+          "name": "Oberwil",
+          "ausgezaehlt": true,
+          "jaProzent": 34.3,
+          "ja": 907,
+          "nein": 1741,
+          "beteiligung": 40.8
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2775",
+          "name": "Therwil",
+          "ausgezaehlt": true,
+          "jaProzent": 34,
+          "ja": 797,
+          "nein": 1546,
+          "beteiligung": 38.6
+        }
+      ]
+    },
+    {
+      "id": "kanton-BS-615682",
+      "ebene": "kanton",
+      "kanton": "BS",
+      "bfs": null,
+      "titel": "Kantonale Initiative «JA zur Durchsetzung von Recht und Ordnung – NEIN zum Chaotentum (Anti-Chaoten-Initiative)»",
+      "form": "vorlage",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": null,
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "kanton",
+          "schluessel": "BS",
+          "name": "Basel-Stadt",
+          "ausgezaehlt": true,
+          "jaProzent": 35.7,
+          "ja": 19180,
+          "nein": 34577,
+          "beteiligung": 52.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2703",
+          "name": "Riehen",
+          "ausgezaehlt": true,
+          "jaProzent": 45.9,
+          "ja": 3437,
+          "nein": 4050,
+          "beteiligung": 58
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2701",
+          "name": "Basel",
+          "ausgezaehlt": true,
+          "jaProzent": 33.9,
+          "ja": 15528,
+          "nein": 30290,
+          "beteiligung": 51.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2702",
+          "name": "Bettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 47.6,
+          "ja": 215,
+          "nein": 237,
+          "beteiligung": 60.3
+        }
+      ]
+    },
+    {
+      "id": "kanton-BS-615683",
+      "ebene": "kanton",
+      "kanton": "BS",
+      "bfs": null,
+      "titel": "Kantonale Initiative «Für die Einrichtung eines Sammlungszentrums im Rundhofgebäude der Messe Basel (Sammlungszentrum-Volksinitiative)»",
+      "form": "vorlage",
+      "lesbar": true,
+      "beendet": true,
+      "angenommen": false,
+      "staende": null,
+      "stichfrage": null,
+      "gescheitertAm": null,
+      "ergebnisse": [
+        {
+          "gebiet": "kanton",
+          "schluessel": "BS",
+          "name": "Basel-Stadt",
+          "ausgezaehlt": true,
+          "jaProzent": 13.2,
+          "ja": 6749,
+          "nein": 44565,
+          "beteiligung": 52.4
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2703",
+          "name": "Riehen",
+          "ausgezaehlt": true,
+          "jaProzent": 10.4,
+          "ja": 754,
+          "nein": 6497,
+          "beteiligung": 58
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2701",
+          "name": "Basel",
+          "ausgezaehlt": true,
+          "jaProzent": 13.7,
+          "ja": 5959,
+          "nein": 37652,
+          "beteiligung": 51.5
+        },
+        {
+          "gebiet": "gemeinde",
+          "schluessel": "2702",
+          "name": "Bettingen",
+          "ausgezaehlt": true,
+          "jaProzent": 8,
+          "ja": 36,
+          "nein": 416,
+          "beteiligung": 60.3
+        }
+      ]
+    }
+  ],
+  "ansichten": [
+    {
+      "schluessel": "region",
+      "titel": "Region",
+      "bfs": null,
+      "kanton": null,
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "BS", "SO"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "BS", "SO"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL"]
+        },
+        {
+          "id": "kanton-BS-615682",
+          "zeilen": ["BS"]
+        },
+        {
+          "id": "kanton-BS-615683",
+          "zeilen": ["BS"]
+        }
+      ]
+    },
+    {
+      "schluessel": "aesch",
+      "titel": "Aesch",
+      "bfs": "2761",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2761"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2761"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2761"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2761"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2761"]
+        }
+      ]
+    },
+    {
+      "schluessel": "allschwil",
+      "titel": "Allschwil",
+      "bfs": "2762",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2762"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2762"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2762"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2762"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2762"]
+        }
+      ]
+    },
+    {
+      "schluessel": "arlesheim",
+      "titel": "Arlesheim",
+      "bfs": "2763",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2763"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2763"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2763"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2763"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2763"]
+        }
+      ]
+    },
+    {
+      "schluessel": "binningen",
+      "titel": "Binningen",
+      "bfs": "2765",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2765"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2765"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2765"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2765"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2765"]
+        }
+      ]
+    },
+    {
+      "schluessel": "bottmingen",
+      "titel": "Bottmingen",
+      "bfs": "2767",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2767"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2767"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2767"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2767"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2767"]
+        }
+      ]
+    },
+    {
+      "schluessel": "dornach",
+      "titel": "Dornach",
+      "bfs": "2473",
+      "kanton": "SO",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "SO", "2473"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "SO", "2473"]
+        }
+      ]
+    },
+    {
+      "schluessel": "muenchenstein",
+      "titel": "Münchenstein",
+      "bfs": "2769",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2769"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2769"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2769"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2769"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2769"]
+        }
+      ]
+    },
+    {
+      "schluessel": "muttenz",
+      "titel": "Muttenz",
+      "bfs": "2770",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2770"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2770"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2770"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2770"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2770"]
+        }
+      ]
+    },
+    {
+      "schluessel": "pratteln",
+      "titel": "Pratteln",
+      "bfs": "2831",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2831"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2831"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2831"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2831"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2831"]
+        }
+      ]
+    },
+    {
+      "schluessel": "reinach",
+      "titel": "Reinach",
+      "bfs": "2773",
+      "kanton": "BL",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BL", "2773"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BL", "2773"]
+        },
+        {
+          "id": "kanton-BL-603131",
+          "zeilen": ["BL", "2773"]
+        },
+        {
+          "id": "kanton-BL-603134",
+          "zeilen": ["BL", "2773"]
+        },
+        {
+          "id": "kanton-BL-603137",
+          "zeilen": ["BL", "2773"]
+        }
+      ]
+    },
+    {
+      "schluessel": "riehen",
+      "titel": "Riehen",
+      "bfs": "2703",
+      "kanton": "BS",
+      "vorlagen": [
+        {
+          "id": "bund-6880",
+          "zeilen": ["CH", "BS", "2703"]
+        },
+        {
+          "id": "bund-6890",
+          "zeilen": ["CH", "BS", "2703"]
+        },
+        {
+          "id": "kanton-BS-615682",
+          "zeilen": ["BS", "2703"]
+        },
+        {
+          "id": "kanton-BS-615683",
+          "zeilen": ["BS", "2703"]
+        }
+      ]
+    }
+  ],
+  "karte": {
+    "viewBox": "0 0 1000 960.5",
+    "breite": 1000,
+    "hoehe": 960.5,
+    "quelle": "swisstopo swissBOUNDARIES3D, Stand 1.1.2026",
+    "gemeinden": [
+      {
+        "bfs": "2761",
+        "d": "M304.1 774.5l10.4 6.5 30.4 21.2 21.1-9 2.3-3.8 17.9 6 3.2-10.2 18.7 4.2 8.4-3.5 4.1 0.5 0.2-8.2 6.7-1 13.6 0 0-7.2 2-0.1-0.1-1.7 8.1 0.9-0.2 1.6 5.6 0.7-0.5-10.2 7.9 0.4-0.6-1.4 1.3 0.2 0.3-3 5.9 0.7 0.8-3 4.8 0.2-0.1-1.7 2.5-0.3 2.9 18 3 8.9 0.5 4.8-2.9 9.7-1.9 2-4.5 2.7-2.8 3.6-1.6 4.8-0.2 4.2 3.4 16-0.9 7.4 8.5 2.2-3.5 9.2-12.4 21.5-7.1 46.6-22.1 14.2-0.1 2-4.7-4.6-1.4 2.6-3.7-0.8 0.9-2.3-4-0.9-1.6-1-0.9 1.1-2.7-0.8-0.4 1.6-5-1.7-1.5-0.8-2.4-3.4-2.7-1.4-7.9-0.2-5.2-2.4-0.3 2-12.1-0.3 0 0.9-2-1.4-11.1-5-5.6-0.2-5.8-4.1-2.9-3-6.5-3.3-2.9-2.8-23.5 1-6.4-2.2-0.6 1.9-6.1-0.5-1-4.3-1.1 0.9-4.6 0.3-6.1-2-24.5-4.7-1.3-8.9 6.7-41.7-1.1-0.5 0.9-8.3 4.1 1.6 16.3-58.8z",
+        "label": [405.3, 855],
+        "orientierung": false
+      },
+      {
+        "bfs": "2762",
+        "d": "M253.8 393.5l-2.2 0.7-5.4 4.6-4.7 5.7-2.6 1.3-1.9 3-4.1 9.9-2.8 4.7-0.5 3.5-3.3 5.3 0.8 1.4-0.2 2.9 1 3.2-0.9 1.4 1.3 2.2-3.6 4.4-1.2 4.4-1.5 1.5-1.7 4-2 2.4-0.5 3.6-2.9 4.4 1.3 1.4 0.3 2.9-1.7 2.4-0.1 1.7-4.3 1.2 0 1.1-0.7-0.1-4.6 4.3-4.6 1.9-10.1 2.8 1.3 2.2-9.8 9.7-8.8-5.4-5.6-4.6-5.8 5.1-16.4 11.6 1.2-8.5-1.1-5.7-2.1-4.6-3.2-5.9-7.7-7-5.3-7.1-3.4 2.1-1.6 2.2-2.2 0.2-3.1 2-14.2-12.8-7.8-5.5-7.1 4.3-8.5 7.2-9.4-7.9-10.8-11.2 4.6-3.9-5.3-6-8.2-5 2.1-15.5 2.8-2-6.8-11.5-1.5-0.7-14.5 1.8-2.3-3.3-1.3-0.4-0.3-1 0.7-1.3 3-2.3 2.2-3.4 2.1-0.8 1.4-1.4 3.2-0.5 1.8-1.5 1.3 1 1.6-0.9 2.1-0.2 0.8-1.2 1.5-0.6 1.1-3.3 7.2 8.6 13.1-3.5 12-2.4 9.2-5.9 14.8-15.2-1.6-1.5 15.3-12.8-2.7-3.6 10.9-8.4 15.1-8.2-0.3-0.9 25.3-8.1 12.9-16.4 3.8 4.6 28.2-27.1 12.4-6 21.5-12.5 14.3 11.1 3.5 4.3 5 9.2 7.5 8.6 12.9 12.6 0.1 1.2-6.6 13.6-7.9 20.6-10.8-4z",
+        "label": [162, 407.9],
+        "orientierung": false
+      },
+      {
+        "bfs": "2763",
+        "d": "M478.9 746.5l0-5.5 3-10.6-6.3-2-1.1-15.1 1.8-4-0.7-11.4 1.9-41.9 2.1-4.6 18.8-35 23 8.4 2.9-0.2 0.8 1.5 1.4 0.2 0.2-0.5 11.2 2 14.9 5.6 3.1 1.8 7.5 1.1 4.9 2.5 7.8 1.7 3.3 2.9 2.6 7.4 1.6 1.9 8 2.1 6.7 0.2 11.5 1.5 5.3-1.7 16.6 14.2 12.5 7.1 8.1 6.3 3.9 2.9 3.7 12.7 7.5 14.7-8.8 17.6 5.4 0 1.3 5.3 6.5 1 2.1 1.9 2.3 0.4 1.9-0.8 2.1-2.3 4.3 3.2 3.5 1.7-1.4 1.9-2.4 1.1-6.5 5.1-2.5 1.4-8.2 2.4-0.2 0.7 11.8 1.8 11.8 3.7-9.8 6.6-11.7 4.2-5.7 3.3-10.4 2.6-12.5-5.3-9.9 15.2-5.1 3.5-20.9-8.3-15.6-2.5-10.7-0.1-2.2 0.9-10.7-3.7-4.8-3.5-3.6-4.1-3.8-2.3-1.1-1.5-15.7-5.1-16.7-9-7.8-2.3-1.9-0.3-2.1 0.7-4.9 3.6-2.7-2.1-2.2 0 0 0.6-4.3 0-0.7-3.6-1 0.1-0.2 3.7-1.3 0.4-0.9-2.6-3.5 0.3-0.5-1z",
+        "label": [591.4, 716.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2765",
+        "d": "M253.8 393.5l7.2-0.4 23.8-5.8 7.7-2.5 47.6 11.1 12 1.4 7-0.7 3.9 0.9 2.2-0.9 25.2 12.4-7.7 21.3 0.2 2.4 2 3-0.2 2.2-10.7 25.4-3.4 6.4 0.4 3.1 4.7 6.9 1.5 4.3 0.1 5.3-1.7 8.4-2.2 0.2-0.7 3.5-10 1-2.3-1-1.2-1.5-0.4-1.9 0.4-2.2 1.2-1.9-0.2-2.9-5.9-0.3-3.9 0.7-7.2 4-34.6-1.9-11.5-1.7 0.1-0.9-10.7-1-0.6 3.9-3.6-0.5-8.1-2.5-1.1 2.4-3.3 3.6-2 3.6-21.1-9.1 2-3.9-11.3-11.3-19.1-16.1 2-2.4 1.7-4 1.5-1.5 1.2-4.4 3.6-4.4-1.3-2.2 0.9-1.4-1-3.2 0.2-2.9-0.8-1.4 3.3-5.3 0.5-3.5 2.8-4.7 4.1-9.9 1.9-3 2.6-1.3 4.7-5.7 5.4-4.6z",
+        "label": [294.1, 438.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2767",
+        "d": "M365.4 608.9l-8.2-4.3-1 1.7-6.9-3.5-7.4-5.3-0.3 0.5-5-4.5-5.5-8.7 0.1-4.1 2.6-1.3-4.9-3.6-3.6-1.5-5.6-1.6-2 1.8-6-5.4-0.4-2.9-8.4-8.3-4.4-5.3 3.4-2.4-2.7-2-6-6.3-0.4 0.4-3-2.8-1.8-0.9 4.5-6.3-6.3-3.2 1.4-2.6-6.5 0.8-4.1-0.9 5.3-12.8-9.4-3.1-7.5-4.4 2.4-5.7 2-3.6 3.3-3.6 1.1-2.4 8.1 2.5 3.6 0.5 0.6-3.9 10.7 1-0.1 0.9 11.5 1.7 34.6 1.9 7.2-4 3.9-0.7 5.9 0.3 0.2 2.9-1.2 1.9-0.4 2.2 0.4 1.9 1.2 1.5 2.3 1 10-1 0.7-3.5 2.2-0.2 1.7-8.4-0.1-5.3-1.5-4.3 3.4-2 4.6-0.7 1 8.8-0.2 4.4 11.3 1.4 0.1 4.9 1.7 1.5 2.7 0.8 1.9 8.1 0.2 6-1.4 3.7-1.4 14.2 3.2 16.3-15.2 1.7-3.8 19.2-4.7 34.9-8.5-3.4z",
+        "label": [340.4, 536.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2473",
+        "d": "M466.4 868.3l12.4-21.5 3.5-9.2-8.5-2.2 0.9-7.4-3.4-16 0.2-4.2 1.6-4.8 2.8-3.6 4.5-2.7 1.9-2 2.9-9.7-0.5-4.8-3-8.9-2.9-18-0.4-6.9 0.5 0.1 6.6 0.7 0.5 1 3.5-0.3 0.9 2.6 1.3-0.4 0.2-3.7 1-0.1 0.7 3.6 4.3 0 0-0.6 2.2 0 2.7 2.1 4.9-3.6 2.1-0.7 1.9 0.3 7.8 2.3 16.7 9 15.7 5.1 1.1 1.5 3.8 2.3 3.6 4.1 4.8 3.5 10.7 3.7 2.2-0.9 10.7 0.1 15.6 2.5 20.9 8.3-0.7 7.2 2.7 0.5 4.2 10.8 0 5.2 2 8.9 10.7 20.7 3.9 9.3 0.3 3.6 2.5-0.6-0.1 10.2 1 0.2-0.2 1.7-1.2 0.6-6.9 0-3 1.1-5.5 3.4-2 0-2-2.4-1.4 0.1-4.4 4.3-8.4 10.2-9.5 2.2-4.9-1-8.6 1.1-7.8 3.1-3.9 2.5-6.7 6.5-14.8 18.2-5.4-1.7-10.2-13-7.3-5.5-2.1-2.4-1.5-2.9-4.9-3.6-8.9-0.8-11.6-6.5-4.6-1.9-3.2-2.2-4.4-4.5-1.5-0.5-11.2 0.4-11.5-1z",
+        "label": [558.5, 835.7],
+        "orientierung": false
+      },
+      {
+        "bfs": "2769",
+        "d": "M423.5 554.3l30.3-39 12.8-25.4-0.4-3.2 4 0-0.3-3.3 0.9-1.6-0.2-1.2 1.7-0.3-0.1-1.2 13.8-26 4.5-4 1.2 2.7 3.8-1.5-1.5-3.3 3.4-3 0.1-1 2.2-1 1.7-2 1.3-9.5 2.4-3.9 3-2.1 11.7-4.3 5.2-4.4 5.8 2.9 12.3 3.6-3.1 67.6 0.6 5.5 2.6 10.6-1.6 18 0.2 6.8 9 13.1 2.9 2.1 3.7 2.1 0.9-0.3 3.2 1.4 2-0.1 3.9 1.4 0.4 0.9 3.7 0.6 4.8 3.4 0.9 3.9 1.6 1.8 0.8 3.9-1.1 6.2 0 1.8 0.7 0.5-0.6 0.8-0.2 2.9 3.3 4.4 0.4 0.5 5.7-0.6 6.3 3.5 10.1 8.1 10.5 13.5 9 14.9 7.6 5.6 5.2 6.6 10.3 9.4 0.7 7.5-0.6 14.4 2.8 6.4 2.6 11-8.1-6.3-12.5-7.1-16.6-14.2-5.3 1.7-11.5-1.5-6.7-0.2-8-2.1-1.6-1.9-2.6-7.4-3.3-2.9-7.8-1.7-4.9-2.5-7.5-1.1-3.1-1.8-14.9-5.6-11.2-2-0.2 0.5-1.4-0.2-0.8-1.5-2.9 0.2-23-8.4-18.8 35-16.5-9.9 0.5-3.3 3.8-5.5 3.1-8.2 2.3-2.8 3.3-2.7 0.4-2.6-0.2-1.3-10-0.9 0.7-19.2-10-1.1 0.3-3.4-11-1.7 0.3-3-12.2-2.3-0.5-3.7-2.8 0.1-4.9-1.4-8.4 3-7.6 0.5 1-1.5 2.6-11-1.7-7.5 10-2-0.1-2.4 0.7-0.3z",
+        "label": [493.2, 549.9],
+        "orientierung": false
+      },
+      {
+        "bfs": "2770",
+        "d": "M734.7 697.7l-14.1 5.2-5.4-1.3-4.7 1.1-5 4.7-5.4 0.5-21-4.9-5.2 1.7-6.5 8-7.5-14.7-3.7-12.7-3.9-2.9-2.6-11-2.8-6.4 0.6-14.4-0.7-7.5-10.3-9.4-5.2-6.6-7.6-5.6-9-14.9-10.5-13.5-10.1-8.1-6.3-3.5-5.7 0.6-0.4-0.5-3.3-4.4 0.2-2.9 0.6-0.8-0.7-0.5 0-1.8 1.1-6.2-0.8-3.9-1.6-1.8-0.9-3.9-4.8-3.4-3.7-0.6-0.4-0.9-3.9-1.4-2 0.1-3.2-1.4-0.9 0.3-3.7-2.1-2.9-2.1-9-13.1-0.2-6.8 1.6-18-2.6-10.6-0.6-5.5 3.1-67.6 0.7-17 21.5 10.9 4.8-8.5-2.2-4.7-0.2-2.5 1.9-0.7-0.4-1.1 4.2-4.7 4.2-11.7 1.2-9 4.9-15 0.8-6.1 15.5 2 3.7 0 14-2.4 20.6-6.3 7.4 0 4.6 9.2 4.7 6.9 5.7 6.2 6.8 5.4 9.1 4 27.3 5.8 3.9 1.6 2.6 1.9 2.1 2.3 2.1 3.7 11.5 33.7 5.7 9.2 9.1 9.9 5.8 4.6 26.5 10.9-7.8 22.9-4.9 11.3-2.3 10.6-2 20.1-1.7 8.1 0.1 25.1 0.9 18.6-0.6 9.1 0.5 7.6 3.3 8.8 0.8 5.1 3.2 5.9 4.5 5.6 1.8 12.6-7.8 1.9-5.2 3.1-5.7 20.7-3.3 3.3-3 5-4 13.9-0.6 8z",
+        "label": [642.3, 480.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2831",
+        "d": "M734.7 697.7l4.7-9.6 0.6-8 4-13.9 3-5 3.3-3.3 5.7-20.7 5.2-3.1 7.8-1.9-1.8-12.6-4.5-5.6-3.2-5.9-0.8-5.1-3.3-8.8-0.5-7.6 0.6-9.1-0.9-18.6-0.1-25.1 1.7-8.1 2-20.1 2.3-10.6 4.9-11.3 7.8-22.9 11.1 3.7 11.2 2.3 8.5 0.8 20.2 0.6 0 7.3 26.6 0.3 15.3-2.4 57.8-19.4 0.2 0.8 18.5-4.1 0.5 3-1.5 3.1 2.6 1.2 8.2 14.6-3.6 5.3-0.6 2.6 0.2 3 1.3 2.8 9.4 9.4 1.3 2 0.4 2.5-1.1 7.5 0.2 3.7 3.8 7.4 3 9.1 4 3.1 0.9 1.8 0.1 1.6-2.6 6.9-0.4 3.4-6.1 5-1.2 4.8-1.1 2.4 0.2 1.1-2.8 4.6-0.8 3.2-3.2 2 0 1.1-0.9 0.7 0.8 1.8-0.1 3.3 1.2 2.3-0.8 4.8-3.7 4.1-4.6 0.9 1.3 4.9-0.7 6.4-11.9 6.8-12.1 5.3-17.3 13-11.9 4-7.7 4.4-6.7 5.5-2.7 5-4.1 4.8-3.5-1.6-2 6.6-4.6-1.1-25.2 15.5-2.9-0.3-6.6 3.6-5.4 1.1-20.1-2.2-16-6.9-6.4 1.2-12.7-0.7-1.5 4.6-0.6 5.4-3.6 2-7.6 10.9-7.1 7-5.7 3.6z",
+        "label": [839.8, 560.4],
+        "orientierung": false
+      },
+      {
+        "bfs": "2773",
+        "d": "M304.1 774.5l25-39.9 0.3-2.4 2.2-0.4-0.3-5.5-1.1-0.5-1-7.7 0.7-1.2 3.5-2.7 6-7 8.5 0.3 1.1-4.6 13.7 0.3 1.7-6.6 11.3-1.4-0.8-3 7.4-6.1-0.8-1.3 0.7-0.7 12.5-5.2-1.5-1-2.1-3.3 2.4 0.4 2.4-0.6 2.8-1.3 4.2-3.6 3-0.9 0.1-1-1.1-2 1.3-1.7 0.1-3 1-2.1-1.8-6.3 1.1-2.5 5-4 0.5-1.5 3.4-3.8-2.8-8.8-3.7-0.9-6.5-0.2-4.4-2.3-1.3 0.2-1.3-0.8-4.6-0.6-18.7 1.1 1.4-10.7 1.6-3.6-10.1-4.7 0.3-0.5 5.2-9.4 8.5 3.4 4.7-34.9 3.8-19.2 15.2-1.7 0.9 4 2.2 0.9 17.6 2.3-0.8 3-0.7 0.3 0.1 2.4-10 2 1.7 7.5-2.6 11-1 1.5 7.6-0.5 8.4-3 4.9 1.4 2.8-0.1 0.5 3.7 12.2 2.3-0.3 3 11 1.7-0.3 3.4 10 1.1-0.7 19.2 10 0.9 0.2 1.3-0.4 2.6-3.3 2.7-2.3 2.8-3.1 8.2-3.8 5.5-0.5 3.3 16.5 9.9-2.1 4.6-1.9 41.9 0.7 11.4-1.8 4 1.1 15.1 6.3 2-3 10.6 0 5.5-0.5-0.1 0.4 6.9-2.5 0.3 0.1 1.7-4.8-0.2-0.8 3-5.9-0.7-0.3 3-1.3-0.2 0.6 1.4-7.9-0.4 0.5 10.2-5.6-0.7 0.2-1.6-8.1-0.9 0.1 1.7-2 0.1 0 7.2-13.6 0-6.7 1-0.2 8.2-4.1-0.5-8.4 3.5-18.7-4.2-3.2 10.2-17.9-6-2.3 3.8-21.1 9-30.4-21.2z",
+        "label": [422.9, 721.4],
+        "orientierung": false
+      },
+      {
+        "bfs": "2703",
+        "d": "M799.4 156.6l-2.4-0.9-6.1 4.8-3.2 1.6-0.7 5-3.4 8-1.6 10.4-0.1 3.5 1.3 9-1.2 1.4-2.8 0.4-1.5 2-2.5 1.1-4-1.2-9.2-0.5-4.6 2.3-6.6 0.8-4-2.1-10.6-3.5 0-1.8-2.3-1.9-2.3-0.6-2.3 0.4-1.3-3.1-8.8 2.8-2.3 2.6-1.9 4.1-1.7 1.3 3.8 7-4.2 2.5 1.8 2.8-5.4 5.1-1.7-1.3-6.9 13.8-0.4 2.6-4.9 7.5-4 12.4-12.1 17.8-5.7 5.7 1.2 2.1-10 5.7-9 6.2-9.6-5-8.8-3.6-12.2 0.1-12.7-12.6-9.7-4.4-9.3 17.4-6-1.8 6.7-26-12.2-15.4-13.5 9.8-12-17.1 1-0.7-3.3-4.7-4.4 6.2-1.9 0.5-3.6-4.7-3.2-7-5.1-17.4 11.2-12.5 15.8-12.8-10.8-13.3 15.1-12.6 26.4-28.9 10.1-16.2 13.9-12.9 15.7-6.3-6.1-10.1-0.3-8.2 5.5-5.5 5.9-4.5 5.4-7.8 23.5 7.9 17.4 2 28.9 10.8 12.8 6.6 11.7 4.6 21.2 0.2 13-0.5 1.4-6.9 5.5-8.1 5.6-6.8 7.2-6.4 4-5.4 3.9-0.9 6.3-7.5 7.9-1.8 13.8 1 5.7-1.5 10.1-4.8 7.4-8.6 2 0.9-3.3 8.3-4.6 5.2-7.9 7.1-23.6 6.1-4.7 4-7.2 11.3-10.4 13-9.5 5.7-24.5 26.4 1.5 13.1 12.5 6.4 17.4 6.2 8.4 3.7z",
+        "label": [637.9, 189.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2701",
+        "d": "M253.8 393.5l12.4-51.5 10.8 4 7.9-20.6 6.6-13.6-0.1-1.2-12.9-12.6-7.5-8.6-5-9.2-3.5-4.3-14.3-11.1 11.5-4.3 8.8-28.1-12.5-12.8 1.9-6.9 37.1-24.2 4.6-9.4 22.3 3.6 15.8 6.2 5-2 10.7-1.4 25.3 7.3-1.2-19.7 1.5-14.6 4.2-20.8 5.4-15.8 9-21.6 18 5.9 23 8.5 27.7 17.4-1 13.6-2.3 9.5 2.8 1.1 0.3 4.9 2.5 3.4-1.9 12.9 19.7-2 16.5 0.1 7.7 1 7.5 2 10.6 5.2 23.5-16.4 10.8 13.3-15.8 12.8-11.2 12.5 5.1 17.4 3.2 7 3.6 4.7 1.9-0.5 4.4-6.2 3.3 4.7-1 0.7 12 17.1 13.5-9.8 12.2 15.4-6.7 26-10.4-1.3-6.2 0.2-6.2 1.1-12.9 4.9-29.4 13.6 1 11-1.1 13.5 0.8 3.3 2.8 4.4 10.3 8 4.2 4.3 3.2 5.4 1.6 4.9 0.6 5.3-2 44.2-0.7 17-12.3-3.6-5.8-2.9-5.2 4.4-11.7 4.3-3 2.1-2.4 3.9-1.3 9.5-1.7 2-2.2 1-0.1 1-3.4 3 1.5 3.3-3.8 1.5-1.2-2.7-4.5 4-13.8 26 0.1 1.2-1.7 0.3 0.2 1.2-0.9 1.6 0.3 3.3-4 0 0.4 3.2-12.8 25.4-30.3 39-17.6-2.3-2.2-0.9-0.9-4-3.2-16.3 1.4-14.2 1.4-3.7-0.2-6-1.9-8.1-2.7-0.8-1.7-1.5-0.1-4.9-11.3-1.4 0.2-4.4-1-8.8-4.6 0.7-3.4 2-4.7-6.9-0.4-3.1 3.4-6.4 10.7-25.4 0.2-2.2-2-3-0.2-2.4 7.7-21.3-25.2-12.4-2.2 0.9-3.9-0.9-7 0.7-12-1.4-47.6-11.1-7.7 2.5-23.8 5.8z",
+        "label": [412.8, 297.3],
+        "orientierung": true
+      },
+      {
+        "bfs": "2702",
+        "d": "M799.4 156.6l2.4 22.7 8.5 5.1-0.7 17.7 2.8 0.7 5.2 4.5 14.8 4.3 3.3 6.6-3.3 7.1-7.8 12.3-5 17.8-9.5-17.6-1.5-0.4 1.3-13.6-1-4.6-10.8 5.3-8.3 6-2.9 3.5-3.2 7.4-11 15.4 9.3 3.1 0.1 7.6-7.4 1.8-5 0.1-8.7-1.7-0.5-11-7.2-2.4-2.1-0.1-11.9 3.4-8.4 1.6-5.8-2.1-23.8 6-8.6 8.7-2.6 5.4-7.1-0.5-8.2 3.8-1.2-2.1 5.7-5.7 12.1-17.8 4-12.4 4.9-7.5 0.4-2.6 6.9-13.8 1.7 1.3 5.4-5.1-1.8-2.8 4.2-2.5-3.8-7 1.7-1.3 1.9-4.1 2.3-2.6 8.8-2.8 1.3 3.1 2.3-0.4 2.3 0.6 2.3 1.9 0 1.8 10.6 3.5 4 2.1 6.6-0.8 4.6-2.3 9.2 0.5 4 1.2 2.5-1.1 1.5-2 2.8-0.4 1.2-1.4-1.3-9 0.1-3.5 1.6-10.4 3.4-8 0.7-5 3.2-1.6 6.1-4.8z",
+        "label": [738.7, 229.1],
+        "orientierung": false
+      },
+      {
+        "bfs": "2766",
+        "d": "M543.8 405.3l2-44.2-0.6-5.3-1.6-4.9-3.2-5.4-4.2-4.3-10.3-8-2.8-4.4-0.8-3.3 1.1-13.5-1-11 29.4-13.6 12.9-4.9 6.2-1.1 6.2-0.2 10.4 1.3 6 1.8 8.1 3.8 6.3 4.2 4.4 4 10.6 11.8 6.6 9.2 16.2 28.2-7.4 0-20.6 6.3-14 2.4-3.7 0-15.5-2-0.8 6.1-4.9 15-1.2 9-4.2 11.7-4.2 4.7 0.4 1.1-1.9 0.7 0.2 2.5 2.2 4.7-4.8 8.5z",
+        "label": [566.9, 320.5],
+        "orientierung": false
+      },
+      {
+        "bfs": "2768",
+        "d": "M170.6 775.5l1.3-0.3 0.8-2.8 2.5 0.7 1.3-4.2 0.7 0.1 0.4-0.6 3.2 0.9 1.4-4.9 5.6-0.9 5.9-3 1.6 0.7 2.4-1.3 2.8 0.2 0.7-1.7 4.9-4.8 3.1-1.2 2.4 0.3 2.7-6.4 18.1 6.1-0.9 3.5 20.2 11.2 8.4 2.8 12.7 2 12.6-1.5 11 2.3-16.3 58.8-4.1-1.6-0.9 8.3 1.1 0.5-6.7 41.7 1.3 8.9 0.4 5.3 3.2 3.6 0.6 1.8 0 5.1-12.9 16.9-4.8 4.6-8.1 5.6 0.1-9.3-0.8-5.6-4-1.9-3.7-0.4-3.8-2.1-10.3-0.7-5.5 1-14.4 4.6-6 3.3-5.3 1.8-10.6 1.6-3.6-0.8-3.5 0.6-3.3 2.1-6.2 0-23.6 2-6.9-35.9-7.3-45.9 7.2-26 2.8-0.3 2.5-2.1 12.2 0.2 4.9-15.5 9-20.2z",
+        "label": [209.9, 850.3],
+        "orientierung": false
+      },
+      {
+        "bfs": "2771",
+        "d": "M169.7 646.2l-1.7-20.6-1.2-1.8 1.8-0.8 1.9-3.9-1.9-7.4-2.4-22.9-17.5-2.3-4.6-3.4-9.8-5.5-13-1.3-7.3 3.9-0.2-14.4-1-7 5.1-7.5 12.8-12.4 5.1-13.1 9.5-19.6 16.4-11.6 5.8-5.1 5.6 4.6 8.8 5.4 9.8-9.7-1.3-2.2 10.1-2.8 4.6-1.9 4.6-4.3 0.7 0.1 0-1.1 4.3-1.2 0.1-1.7 1.7-2.4-0.3-2.9-1.3-1.4 2.9-4.4 0.5-3.6 19.1 16.1 11.3 11.3-2 3.9 21.1 9.1-2.4 5.7 7.5 4.4 9.4 3.1-5.3 12.8 4.1 0.9 6.5-0.8-1.4 2.6 6.3 3.2-4.5 6.3 1.8 0.9 3 2.8 0.4-0.4 6 6.3 2.7 2-3.4 2.4 4.4 5.3 8.4 8.3 0.4 2.9 6 5.4 2-1.8 5.6 1.6 3.6 1.5 4.9 3.6-2.6 1.3-0.1 4.1 5.5 8.7 5 4.5 0.3-0.5 7.4 5.3 6.9 3.5 1-1.7 8.2 4.3-0.3 0.5 10.1 4.7-1.6 3.6-1.4 10.7-9.5-0.3-7.3 2.7-1.5 2.4-6.5 0.1-36.5 3.8-17.7 5.7-13.2 0.3-32.7-3.1-16.3 0.2-6 1.5-1 0.8-1.4-0.1-1.9 1-1.6-0.9-0.7 0.6-1.2 0-1.2 1.3-0.2 1.4-2.2 0.8-3.3-1.1-3-0.1-0.6 1.3 1.4 2.9-0.6 0.2-3.1-1.7-0.7 1 0.2 1.3-3.2-0.7-0.9 1.4-0.9-1.1-2.5-0.2-2.4 1.9-3.7-2.7-1 0.3-6.1-1.9-1.2-1.3-2.7 0.3-1.1-1.9-1 0.1-0.3 1.9-2.7 0.2-0.5-0.6-1.4 0.6-1.3-1.7-0.8 1.3z",
+        "label": [230.9, 574],
+        "orientierung": false
+      },
+      {
+        "bfs": "2775",
+        "d": "M304.1 774.5l-7.7-1.8-11-2.3-12.6 1.5-12.7-2-8.4-2.8-20.2-11.2 0.9-3.5-18.1-6.1-2.7 6.4-2.4-0.3-3.1 1.2-4.9 4.8-0.7 1.7-2.8-0.2-2.4 1.3-1.6-0.7-5.9 3-5.6 0.9-1.4 4.9-3.2-0.9-0.4 0.6-0.7-0.1-1.3 4.2-2.5-0.7-0.8 2.8-1.3 0.3 0.1-0.6-3.2-1.2 1.5-21.9-0.4-15.5-15.8 0.6 0.4-14.1-0.7-14.7-3.3-12.6 3.9-0.5-1.2-14.2 0.4-15.6 2.3 0.3 0.7-8.9 9.7-0.3 1-9.2 1.4-0.5 0.2-1 2.1 0.6 0.5 0.1 0.8-1.3 1.3 1.7 1.4-0.6 0.5 0.6 2.7-0.2 0.3-1.9 1-0.1 1.1 1.9 2.7-0.3 1.2 1.3 6.1 1.9 1-0.3 3.7 2.7 2.4-1.9 2.5 0.2 0.9 1.1 0.9-1.4 3.2 0.7-0.2-1.3 0.7-1 3.1 1.7 0.6-0.2-1.4-2.9 0.6-1.3 3 0.1 3.3 1.1 2.2-0.8 0.2-1.4 1.2-1.3 1.2 0 0.7-0.6 1.6 0.9 1.9-1 1.4 0.1 1-0.8 6-1.5 16.3-0.2 32.7 3.1 13.2-0.3 17.7-5.7 36.5-3.8 6.5-0.1 1.5-2.4 7.3-2.7 9.5 0.3 18.7-1.1 4.6 0.6 1.3 0.8 1.3-0.2 4.4 2.3 6.5 0.2 3.7 0.9 2.8 8.8-3.4 3.8-0.5 1.5-5 4-1.1 2.5 1.8 6.3-1 2.1-0.1 3-1.3 1.7 1.1 2-0.1 1-3 0.9-4.2 3.6-2.8 1.3-2.4 0.6-2.4-0.4 2.1 3.3 1.5 1-12.5 5.2-0.7 0.7 0.8 1.3-7.4 6.1 0.8 3-11.3 1.4-1.7 6.6-13.7-0.3-1.1 4.6-8.5-0.3-6 7-3.5 2.7-0.7 1.2 1 7.7 1.1 0.5 0.3 5.5-2.2 0.4-0.3 2.4z",
+        "label": [269.3, 703.4],
+        "orientierung": false
+      }
+    ],
+    "grenzen": {
+      "kantone": "M466.4 868.3l12.4-21.5 3.5-9.2-8.5-2.2 0.9-7.4-3.4-16 0.2-4.2 1.6-4.8 2.8-3.6 4.5-2.7 1.9-2 2.9-9.7-0.5-4.8-3-8.9-2.9-18M478.8 753.3l-0.4-6.9 0.5 0.1M478.9 746.5l6.6 0.7 0.5 1 3.5-0.3 0.9 2.6 1.3-0.4 0.2-3.7 1-0.1 0.7 3.6 4.3 0 0-0.6 2.2 0 2.7 2.1 4.9-3.6 2.1-0.7 1.9 0.3 7.8 2.3 16.7 9 15.7 5.1 1.1 1.5 3.8 2.3 3.6 4.1 4.8 3.5 10.7 3.7 2.2-0.9 10.7 0.1 15.6 2.5 20.9 8.3M466.4 868.3l5.9 2.1 11.5 1 11.2-0.4 1.5 0.5 4.4 4.5 3.2 2.2 4.6 1.9 11.6 6.5 8.9 0.8 4.9 3.6 1.5 2.9 2.1 2.4 7.3 5.5 10.2 13 5.4 1.7M248.2 264.8l14.3 11.1 3.5 4.3 5 9.2 7.5 8.6 12.9 12.6 0.1 1.2-6.6 13.6-7.9 20.6-10.8-4-12.4 51.5M543.8 405.3l2-44.2-0.6-5.3-1.6-4.9-3.2-5.4-4.2-4.3-10.3-8-2.8-4.4-0.8-3.3 1.1-13.5-1-11 29.4-13.6 12.9-4.9 6.2-1.1 6.2-0.2 10.4 1.3M543.1 422.3l0.7-17M423.5 554.3l30.3-39 12.8-25.4-0.4-3.2 4 0-0.3-3.3 0.9-1.6-0.2-1.2 1.7-0.3-0.1-1.2 13.8-26 4.5-4 1.2 2.7 3.8-1.5-1.5-3.3 3.4-3 0.1-1 2.2-1 1.7-2 1.3-9.5 2.4-3.9 3-2.1 11.7-4.3 5.2-4.4 5.8 2.9 12.3 3.6M402.8 547.1l0.9 4 2.2 0.9 17.6 2.3M375.7 479.7l3.4-2 4.6-0.7 1 8.8-0.2 4.4 11.3 1.4 0.1 4.9 1.7 1.5 2.7 0.8 1.9 8.1 0.2 6-1.4 3.7-1.4 14.2 3.2 16.3M253.8 393.5l7.2-0.4 23.8-5.8 7.7-2.5 47.6 11.1 12 1.4 7-0.7 3.9 0.9 2.2-0.9 25.2 12.4-7.7 21.3 0.2 2.4 2 3-0.2 2.2-10.7 25.4-3.4 6.4 0.4 3.1 4.7 6.9M587.5 282.5l6 1.8M625.3 788.9l5.1-3.5 9.9-15.2 12.5 5.3 10.4-2.6 5.7-3.3 11.7-4.2 9.8-6.6-11.8-3.7-11.8-1.8 0.2-0.7 8.2-2.4 2.5-1.4 6.5-5.1 2.4-1.1 1.4-1.9-3.5-1.7-4.3-3.2-2.1 2.3-1.9 0.8-2.3-0.4-2.1-1.9-6.5-1-1.3-5.3-5.4 0 8.8-17.6M137.7 820.6l-7.2 26 7.3 45.9 6.9 35.9M137.7 820.6l2.8-0.3 2.5-2.1 12.2 0.2 4.9-15.5 9-20.2 1.5-7.2M667.4 712.7l6.5-8 5.2-1.7 21 4.9 5.4-0.5 5-4.7 4.7-1.1 5.4 1.3 14.1-5.2M149.2 695.5l3.3 12.6 0.7 14.7-0.4 14.1 15.8-0.6 0.4 15.5-1.5 21.9 3.2 1.2-0.1 0.6",
+      "land": "M248.2 264.8l11.5-4.3 8.8-28.1-12.5-12.8 1.9-6.9 37.1-24.2 4.6-9.4 22.3 3.6 15.8 6.2 5-2 10.7-1.4 25.3 7.3-1.2-19.7 1.5-14.6 4.2-20.8 5.4-15.8 9-21.6 18 5.9 23 8.5 27.7 17.4-1 13.6-2.3 9.5 2.8 1.1 0.3 4.9 2.5 3.4-1.9 12.9 19.7-2 16.5 0.1 7.7 1 7.5 2 10.6 5.2 23.5-16.4M674.8 280.5l8.2-3.8 7.1 0.5 2.6-5.4 8.6-8.7 23.8-6 5.8 2.1 8.4-1.6 11.9-3.4 2.1 0.1 7.2 2.4 0.5 11 8.7 1.7 5-0.1 7.4-1.8-0.1-7.6-9.3-3.1 11-15.4 3.2-7.4 2.9-3.5 8.3-6 10.8-5.3 1 4.6-1.3 13.6 1.5 0.4 9.5 17.6 5-17.8 7.8-12.3 3.3-7.1-3.3-6.6-14.8-4.3-5.2-4.5-2.8-0.7 0.7-17.7-8.5-5.1-2.4-22.7M593.5 284.3l9.3-17.4 9.7 4.4 12.7 12.6 12.2-0.1 8.8 3.6 9.6 5 9-6.2 10-5.7M552.2 167.4l15.1-12.6 26.4-28.9 10.1-16.2 13.9-12.9 15.7-6.3-6.1-10.1-0.3-8.2 5.5-5.5 5.9-4.5 5.4-7.8 23.5 7.9 17.4 2 28.9 10.8 12.8 6.6 11.7 4.6 21.2 0.2 13-0.5 1.4-6.9 5.5-8.1 5.6-6.8 7.2-6.4 4-5.4 3.9-0.9 6.3-7.5 7.9-1.8 13.8 1 5.7-1.5 10.1-4.8 7.4-8.6 2 0.9-3.3 8.3-4.6 5.2-7.9 7.1-23.6 6.1-4.7 4-7.2 11.3-10.4 13-9.5 5.7-24.5 26.4 1.5 13.1 12.5 6.4 17.4 6.2 8.4 3.7 2.2 10.9M79.2 467.1l8.5-7.2 7.1-4.3 7.8 5.5 14.2 12.8 3.1-2 2.2-0.2 1.6-2.2 3.4-2.1 5.3 7.1 7.7 7 3.2 5.9 2.1 4.6 1.1 5.7-1.2 8.5M28.6 401.5l-0.3-1 0.7-1.3 3-2.3 2.2-3.4 2.1-0.8 1.4-1.4 3.2-0.5 1.8-1.5 1.3 1 1.6-0.9 2.1-0.2 0.8-1.2 1.5-0.6 1.1-3.3 7.2 8.6 13.1-3.5 12-2.4 9.2-5.9 14.8-15.2-1.6-1.5 15.3-12.8-2.7-3.6 10.9-8.4 15.1-8.2-0.3-0.9 25.3-8.1 12.9-16.4 3.8 4.6 28.2-27.1 12.4-6 21.5-12.5M593.5 284.3l8.1 3.8 6.3 4.2 4.4 4 10.6 11.8 6.6 9.2 16.2 28.2M645.7 345.5l4.6 9.2 4.7 6.9 5.7 6.2 6.8 5.4 9.1 4 27.3 5.8 3.9 1.6 2.6 1.9 2.1 2.3 2.1 3.7 11.5 33.7 5.7 9.2 9.1 9.9 5.8 4.6 26.5 10.9M114 580.2l-0.2-14.4-1-7 5.1-7.5 12.8-12.4 5.1-13.1 9.5-19.6M773.2 460.8l11.1 3.7 11.2 2.3 8.5 0.8 20.2 0.6"
+    }
+  },
+  "hinweise": []
+}

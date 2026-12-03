@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { erlaubteUrspruenge, rahmenKopfzeilen } from '@/lib/einbettung'
+import { erlaubteUrspruenge, grafikKopfzeilen, istGrafikPfad, rahmenKopfzeilen } from '@/lib/einbettung'
 
 // The ONLY reason this middleware exists: `headers()` in `next.config.ts` runs
 // at BUILD time, and its result is frozen into `.next/routes-manifest.json`.
@@ -28,7 +28,12 @@ export function middleware(request: NextRequest): NextResponse {
   }
 
   const antwort = NextResponse.next()
-  for (const { key, value } of rahmenKopfzeilen(einbettung)) {
+  // The vote graphics are embedded by municipality portals — any site may
+  // frame them (`grafikKopfzeilen` says why that is safe there and nowhere else).
+  const kopfzeilen = istGrafikPfad(request.nextUrl.pathname)
+    ? grafikKopfzeilen()
+    : rahmenKopfzeilen(einbettung)
+  for (const { key, value } of kopfzeilen) {
     antwort.headers.set(key, value)
   }
 
